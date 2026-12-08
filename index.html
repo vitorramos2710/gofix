@@ -377,16 +377,6 @@ button,input{font:inherit;color:inherit}
 .faqAside>p{margin-top:14px;color:var(--cinza);max-width:40ch}
 .faqAside .btn{margin-top:24px}
 
-/* cells */
-.cells{background:var(--white);border-top:1px solid var(--line)}
-.cellsGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.cellsMedia{border-radius:12px;background:var(--carvao);padding:28px;display:grid;place-items:center;min-height:240px}
-.cellsMedia .photoStandIn{min-height:200px;border-radius:var(--r)}
-.cellsPrice{margin-top:22px;font-size:34px;font-weight:600;letter-spacing:-.02em}
-.cellsPrice small{font-size:16px;font-weight:500;color:var(--cinza);letter-spacing:0}
-.cellsList{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;color:var(--cinza);font-size:16px}
-.cellsList li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--verde);margin:0 10px 2px 0}
-.cellsGrid .btn{margin-top:26px}
 
 /* closing + footer */
 .closing{background:var(--carvao);color:var(--papel);padding:80px 0}
@@ -428,7 +418,7 @@ button,input{font:inherit;color:inherit}
   .heroGrid{grid-template-columns:1fr;gap:40px}
   .hero h1{max-width:16ch}
   .optionsGrid{grid-template-columns:1fr;grid-template-areas:'head' 'form' 'aside';row-gap:28px}
-  .faqGrid,.cellsGrid{grid-template-columns:1fr;gap:36px}
+  .faqGrid{grid-template-columns:1fr;gap:36px}
   .priceGrid{grid-template-columns:1fr;max-width:620px}
   .workGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -870,25 +860,6 @@ button,input{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section class="section cells" id="cells" aria-labelledby="cellsTitle">
-    <div class="shell cellsGrid">
-      <div class="cellsMedia"><img src="cell.png" alt="Reconditioned Toyota hybrid battery cell module" width="537" height="259" loading="lazy" decoding="async"></div>
-      <div>
-        <div class="sectionHead">
-          <h2 id="cellsTitle">Reconditioned hybrid battery cells.</h2>
-          <p>Individual NiMH cells for DIY repairs and shops. Tested, reconditioned and ready to install.</p>
-        </div>
-        <p class="cellsPrice">$50 <small>per cell</small></p>
-        <ul class="cellsList">
-          <li>Tested and reconditioned</li>
-          <li>Pickup available in Southern California</li>
-          <li>Mobile install on request</li>
-        </ul>
-        <a class="btn btn-ghost" href="sms:+16574782947?&amp;body=Hi%20Go%20Fix%20Today%2C%20I%27m%20interested%20in%20reconditioned%20hybrid%20battery%20cells.%0AVehicle%20and%20year%3A%20%0AQuantity%3A%20%0ACity%3A%20" data-sms="cells" data-place="cells">Text about cells</a>
-      </div>
-    </div>
-  </section>
-
   <section class="closing dark" aria-labelledby="closingTitle">
     <div class="shell closingRow">
       <div>
@@ -921,7 +892,7 @@ button,input{font:inherit;color:inherit}
       </div>
       <div>
         <h3>Services</h3>
-        <ul><li>Prius hybrid battery repair</li><li>Prius hybrid battery replacement</li><li>Lexus hybrid battery service</li><li>Mobile hybrid battery diagnostic</li><li>Reconditioned hybrid battery cells</li></ul>
+        <ul><li>Prius hybrid battery repair</li><li>Prius hybrid battery replacement</li><li>Lexus hybrid battery service</li><li>Mobile hybrid battery diagnostic</li></ul>
       </div>
     </div>
     <div class="footBottom">
@@ -970,7 +941,7 @@ button,input{font:inherit;color:inherit}
   // Secondary "message click" label. Empty in the current site and left empty on purpose.
   // Only paste a real label here ('AW-17973103075/XXXX') after creating that action in Google Ads.
   var MESSAGE_CONVERSION = '';
-  var MESSAGE_VALUE = { repair: 20, cells: 15 };
+  var MESSAGE_VALUE = { repair: 20 };
 
   var qs = new URLSearchParams(window.location.search);
   var TEST_MODE = PREVIEW || qs.get('gofix_debug') === '1';
