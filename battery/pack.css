@@ -37,5 +37,4 @@
 .localCase img {width:84px;height:76px}
 .localCase strong {font-size:18px}
 .localCase:hover strong {text-decoration:underline}
-#playRepair {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#fff;color:#19211b;white-space:nowrap;cursor:pointer}
 @media(max-width:760px){.repairShowcase .packStage{margin-inline:-8px;mask-image:none}}

@@ -786,7 +786,6 @@ button,input{font:inherit;color:inherit}
       <div class="packStage">
         <img src="battery/module-repair.webp" loading="lazy" width="1440" height="900" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
         <video id="packFilm" muted playsinline preload="none" aria-hidden="true"></video>
-        <button id="playRepair" type="button" hidden>Play battery animation</button>
       </div>
     </div>
   </section>
@@ -1235,50 +1234,52 @@ button,input{font:inherit;color:inherit}
   });
 
   var film = document.getElementById('packFilm');
-  var playRepair = document.getElementById('playRepair');
-  var inView = false;
-  var manualPlay = false;
-  film.muted = true;
-  film.playsInline = true;
-  function startFilm() {
-    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
-    film.play().catch(function (error) {
-      if (error.name !== 'AbortError') playRepair.hidden = false;
-    });
+  var stage = film.parentElement;
+  var nearby = false;
+  var frameRequest = 0;
+
+  function updatePackFrame() {
+    frameRequest = 0;
+    if (!nearby || document.hidden || motionPreference.matches || film.seeking ||
+        !Number.isFinite(film.duration)) return;
+    var bounds = stage.getBoundingClientRect();
+    var distance = window.innerHeight + bounds.height;
+    var progress = (window.innerHeight - bounds.top) / distance;
+    // Leave a short hold at either end so the assembled pack stays visible.
+    progress = Math.min(1, Math.max(0, (progress - 0.16) / 0.68));
+    var time = progress * Math.max(0, film.duration - 1 / 24);
+    if (Math.abs(time - film.currentTime) >= 1 / 30) film.currentTime = time;
   }
-  function syncFilm() {
-    if (!inView || document.hidden || film.ended) {
-      film.pause();
+  function requestPackFrame() {
+    if (nearby && !frameRequest) frameRequest = requestAnimationFrame(updatePackFrame);
+  }
+  function syncPack() {
+    if (motionPreference.matches) {
+      film.classList.remove('visible');
       return;
     }
-    if (!manualPlay && (motionPreference.matches || navigator.connection?.saveData)) {
-      film.pause();
-      playRepair.hidden = false;
-      return;
+    if (!nearby) return;
+    if (!film.hasAttribute('src') && !navigator.connection?.saveData) {
+      film.src = 'battery/module-repair.mp4';
+      film.preload = 'auto';
+      film.load();
     }
-    if (film.paused) startFilm();
+    if (film.readyState >= 2) film.classList.add('visible');
+    requestPackFrame();
   }
-  playRepair.addEventListener('click', function () {
-    manualPlay = true;
-    startFilm();
-  });
-  film.addEventListener('playing', function () {
-    film.classList.add('visible');
-    playRepair.hidden = true;
-  });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting;
-      syncFilm();
-    }, { threshold: 0 }).observe(film.parentElement);
-  } else {
-    playRepair.hidden = false;
+      nearby = entries[0].isIntersecting;
+      syncPack();
+    }, { rootMargin: '240px 0px' }).observe(stage);
+    film.addEventListener('loadeddata', syncPack);
+    film.addEventListener('seeked', requestPackFrame);
+    film.addEventListener('error', function () { film.classList.remove('visible'); });
+    window.addEventListener('scroll', requestPackFrame, { passive: true });
+    window.addEventListener('resize', requestPackFrame);
+    document.addEventListener('visibilitychange', syncPack);
+    motionPreference.addEventListener('change', syncPack);
   }
-  document.addEventListener('visibilitychange', syncFilm);
-  motionPreference.addEventListener('change', function () {
-    manualPlay = false;
-    syncFilm();
-  });
 
   /* ---------- mobile sticky bar: hidden while hero buttons or the form are on screen ---------- */
   var sticky = document.getElementById('stickyBar');
