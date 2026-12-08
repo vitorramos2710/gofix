@@ -782,8 +782,9 @@ button,input{font:inherit;color:inherit}
         <h2 id="whyTitle">Inside a Prius battery repair.</h2>
       </div>
       <div class="packStage">
-        <img src="battery/module-repair.webp" loading="lazy" width="960" height="600" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
+        <img src="battery/module-repair.webp" loading="lazy" width="1440" height="900" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
         <video id="packFilm" muted playsinline preload="none" aria-hidden="true"></video>
+        <button id="playRepair" type="button" hidden>Play battery animation</button>
       </div>
     </div>
   </section>
@@ -791,24 +792,10 @@ button,input{font:inherit;color:inherit}
   <section class="section work" id="work" aria-labelledby="workTitle">
     <div class="shell">
       <div class="sectionHead">
-        <h2 id="workTitle">Hybrid battery services</h2>
-        <p>Compare your options and explore recent service visits near you.</p>
+        <h2 id="workTitle">Recent hybrid battery jobs</h2>
       </div>
-      <div class="serviceOverview">
-        <a class="serviceFeature" href="service-areas/los-angeles.html">
-          <img src="los-angeles-prius-hybrid-battery.webp" width="1086" height="1448" loading="lazy" alt="Hybrid battery visible through the open hatch of a white Prius">
-          <span><strong>Los Angeles</strong><small>Explore mobile Prius battery service →</small></span>
-        </a>
-      <nav class="serviceLinks" aria-label="Hybrid battery services">
-        <a href="#mobile-diagnostic">Battery diagnostics</a>
-        <a href="#battery-repair">Module repair</a>
-        <a href="#battery-replacement">Full pack replacement</a>
-        <a href="#cells">Reconditioned modules</a>
-      </nav>
-      </div>
-      <h3 class="visitHeading">Recent service visits</h3>
       <div class="countyGrid">
-        <div class="county"><h4>Los Angeles County</h4><ul>
+        <div class="county"><h3>Los Angeles County</h3><ul>
           <li><a class="localCase" href="jobs/culver-city-prius-c-hybrid-battery-replacement.html">
             <img src="culver-city.jpg" width="72" height="80" loading="lazy" alt="">
             <span><strong>Culver City</strong><small>2015 Toyota Prius C · battery replacement</small></span>
@@ -830,7 +817,7 @@ button,input{font:inherit;color:inherit}
             <span class="direction" aria-hidden="true">↗</span>
           </a></li>
         </ul></div>
-        <div class="county"><h4>Orange County</h4><ul>
+        <div class="county"><h3>Orange County</h3><ul>
           <li><a class="localCase" href="jobs/garden-grove-prius-hybrid-battery-repair.html">
             <img src="garden-grove.jpg" width="72" height="80" loading="lazy" alt="">
             <span><strong>Garden Grove</strong><small>2015 Toyota Prius · battery repair</small></span>
@@ -926,8 +913,8 @@ button,input{font:inherit;color:inherit}
       <div>
         <h3>Service areas</h3>
         <div class="areaCols">
-          <div><h4>Los Angeles County</h4><ul><li><a href="service-areas/los-angeles.html">Los Angeles</a></li><li>Long Beach</li><li>Santa Monica</li><li>Santa Clarita</li><li>Malibu (90265)</li><li><a href="jobs/pasadena-lexus-ct-hybrid-battery-replacement.html">Pasadena</a></li><li>Glendale</li><li>Burbank</li><li>Van Nuys</li><li><a href="jobs/culver-city-prius-c-hybrid-battery-replacement.html">Culver City</a></li><li>Inglewood</li><li>Downey</li><li><a href="jobs/lancaster-prius-hybrid-battery-replacement.html">Lancaster</a></li><li><a href="jobs/sylmar-prius-hybrid-battery-replacement.html">Sylmar</a></li><li>Whittier</li></ul></div>
-          <div><h4>Orange County</h4><ul><li>Anaheim</li><li>Santa Ana</li><li><a href="jobs/huntington-beach-prius-hybrid-battery-replacement.html">Huntington Beach</a></li><li><a href="jobs/garden-grove-prius-hybrid-battery-repair.html">Garden Grove</a></li><li>Irvine (92620)</li><li>Fullerton</li><li>Costa Mesa</li><li>Westminster</li></ul></div>
+          <div><h3>Los Angeles County</h3><ul><li><a href="service-areas/los-angeles.html">Los Angeles</a></li><li>Long Beach</li><li>Santa Monica</li><li>Santa Clarita</li><li>Malibu (90265)</li><li><a href="jobs/pasadena-lexus-ct-hybrid-battery-replacement.html">Pasadena</a></li><li>Glendale</li><li>Burbank</li><li>Van Nuys</li><li><a href="jobs/culver-city-prius-c-hybrid-battery-replacement.html">Culver City</a></li><li>Inglewood</li><li>Downey</li><li><a href="jobs/lancaster-prius-hybrid-battery-replacement.html">Lancaster</a></li><li><a href="jobs/sylmar-prius-hybrid-battery-replacement.html">Sylmar</a></li><li>Whittier</li></ul></div>
+          <div><h3>Orange County</h3><ul><li>Anaheim</li><li>Santa Ana</li><li><a href="jobs/huntington-beach-prius-hybrid-battery-replacement.html">Huntington Beach</a></li><li><a href="jobs/garden-grove-prius-hybrid-battery-repair.html">Garden Grove</a></li><li>Irvine (92620)</li><li>Fullerton</li><li>Costa Mesa</li><li>Westminster</li></ul></div>
           <div><h4>South Bay and Ventura County</h4><ul><li>Torrance and nearby South Bay cities</li><li>Thousand Oaks</li><li>Nearby Southern California areas: text to confirm</li></ul></div>
         </div>
       </div>
@@ -1245,31 +1232,51 @@ button,input{font:inherit;color:inherit}
     if (el) setRegion(el.getAttribute('data-region'), true);
   });
 
-  // Keep the last decoded frame on screen after the single playback.
   var film = document.getElementById('packFilm');
-  if ('IntersectionObserver' in window) {
-    var inView = false;
-    var finished = false;
-    function syncFilm() {
-      if (finished || film.ended) return;
-      if (!inView || document.hidden || motionPreference.matches ||
-          (navigator.connection && navigator.connection.saveData)) {
-        film.pause();
-        return;
-      }
-      if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
-      if (film.paused) film.play().catch(function () {});
-    }
-    film.addEventListener('playing', function () { film.classList.add('visible'); });
-    film.addEventListener('ended', function () { finished = true; });
-    film.addEventListener('error', function () { film.classList.remove('visible'); });
-    new IntersectionObserver(function (entries) {
-      inView = entries[0].intersectionRatio >= 0.45;
-      syncFilm();
-    }, { threshold: [0, 0.45] }).observe(film);
-    document.addEventListener('visibilitychange', syncFilm);
-    motionPreference.addEventListener('change', syncFilm);
+  var playRepair = document.getElementById('playRepair');
+  var inView = false;
+  var manualPlay = false;
+  film.muted = true;
+  film.playsInline = true;
+  function startFilm() {
+    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
+    film.play().catch(function (error) {
+      if (error.name !== 'AbortError') playRepair.hidden = false;
+    });
   }
+  function syncFilm() {
+    if (!inView || document.hidden || film.ended) {
+      film.pause();
+      return;
+    }
+    if (!manualPlay && (motionPreference.matches || navigator.connection?.saveData)) {
+      film.pause();
+      playRepair.hidden = false;
+      return;
+    }
+    if (film.paused) startFilm();
+  }
+  playRepair.addEventListener('click', function () {
+    manualPlay = true;
+    startFilm();
+  });
+  film.addEventListener('playing', function () {
+    film.classList.add('visible');
+    playRepair.hidden = true;
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      syncFilm();
+    }, { threshold: 0 }).observe(film.parentElement);
+  } else {
+    playRepair.hidden = false;
+  }
+  document.addEventListener('visibilitychange', syncFilm);
+  motionPreference.addEventListener('change', function () {
+    manualPlay = false;
+    syncFilm();
+  });
 
   /* ---------- mobile sticky bar: hidden while hero buttons or the form are on screen ---------- */
   var sticky = document.getElementById('stickyBar');
@@ -1295,7 +1302,8 @@ button,input{font:inherit;color:inherit}
   let timer;
   let lastStrike = -Infinity;
   function strike() {
-    if (document.hidden || reduced.matches || performance.now() - lastStrike < 3500) return;
+    if (document.hidden || reduced.matches) return;
+    if (performance.now() - lastStrike < 3500) { schedule(); return; }
     lastStrike = performance.now();
     clearTimeout(timer);
     bolt.classList.remove('play');
@@ -1306,14 +1314,19 @@ button,input{font:inherit;color:inherit}
   function schedule() {
     clearTimeout(timer);
     if (!document.hidden && !reduced.matches) {
-      timer = setTimeout(strike, 10000 + Math.random() * 6000);
+      timer = setTimeout(strike, 6500);
     }
   }
   logo.addEventListener('mouseenter', strike);
   logo.addEventListener('focus', strike);
-  document.addEventListener('visibilitychange', schedule);
+  function startWhenVisible() {
+    clearTimeout(timer);
+    if (!document.hidden && !reduced.matches) timer = setTimeout(strike, 600);
+  }
+  document.addEventListener('visibilitychange', startWhenVisible);
+  window.addEventListener('pageshow', startWhenVisible);
   reduced.addEventListener('change', schedule);
-  strike();
+  startWhenVisible();
 })();
 </script>
 </body>

@@ -3,9 +3,6 @@
 .packStage img,.packStage video {display:block;width:100%;aspect-ratio:8/5}
 .packStage video {position:absolute;inset:0;height:100%;opacity:0}
 .packStage video.visible {opacity:1}
-.serviceLinks {display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}
-.serviceLinks a {padding:10px 16px;border-radius:8px;background:white;border:1px solid var(--line);font-weight:600;text-decoration:none}
-.serviceLinks a:hover,.localCase:hover strong {text-decoration:underline}
 .countyGrid {align-items:start;gap:24px}
 .county {border-top:2px solid var(--verde);padding-top:18px}
 .county ul {list-style:none;margin:12px 0 0;padding:0}
@@ -32,17 +29,13 @@
 #closingTitle,.footerGrid h4 { text-wrap: balance; }
 .mapFrame { border: 0; border-radius: 0; }
 
-.serviceOverview {display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin:28px 0 48px}
-.serviceFeature {display:grid;grid-template-columns:45% 1fr;align-items:stretch;background:#1a261c;color:white;border-radius:14px;overflow:hidden;text-decoration:none}
-.serviceFeature img {display:block;width:100%;height:230px;object-fit:cover;object-position:center 65%}
-.serviceFeature span {align-self:end;padding:clamp(16px,2.5vw,34px)}
-.serviceFeature strong,.serviceFeature small {display:block}
-.serviceFeature strong {font-size:clamp(26px,3vw,46px);line-height:1.05;letter-spacing:-.04em}
-.serviceFeature small {color:var(--lima);margin-top:12px;line-height:1.45}
-.serviceLinks {display:grid;margin:0;gap:0}
-.serviceLinks a {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.serviceLinks a::after {content:"↓";color:var(--verde)}
-.visitHeading {margin-bottom:20px;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em}
-.serviceFeature:hover small,.mapServiceLink:hover {text-decoration:underline}
+
 .mapServiceLink {display:inline-flex;align-items:center;min-height:44px;color:var(--lima);text-underline-offset:4px}
-@media(max-width:760px){.serviceOverview{grid-template-columns:1fr;gap:8px;margin-bottom:36px}.serviceFeature img{height:190px}}
+#work .sectionHead {margin-bottom:clamp(24px,4vw,44px)}
+.county h3 {font-size:clamp(18px,2vw,23px)}
+.localCase {min-height:96px}
+.localCase img {width:84px;height:76px}
+.localCase strong {font-size:18px}
+.localCase:hover strong {text-decoration:underline}
+#playRepair {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#fff;color:#19211b;white-space:nowrap;cursor:pointer}
+@media(max-width:760px){.repairShowcase .packStage{margin-inline:-8px;mask-image:none}}
