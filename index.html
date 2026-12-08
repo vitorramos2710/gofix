@@ -774,12 +774,79 @@ button,input{font:inherit;color:inherit}
         <p>The 28 modules in this Prius pack can age at different rates. We check them individually to see whether replacing a few weak modules makes sense for your battery.</p>
       </div>
       <div class="packStage">
-        <img src="battery/module-repair.webp" loading="lazy" width="1440" height="900" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
+        <img id="packPoster" src="battery/module-repair.webp" width="1440" height="900" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
         <video id="packFilm" muted playsinline preload="none" aria-hidden="true"></video>
       </div>
     </div>
   </section>
 
+<script>
+(function () {
+  var film = document.getElementById('packFilm');
+  var poster = document.getElementById('packPoster');
+  var staticImage = poster.getAttribute('src');
+  var loopImage = 'battery/module-repair-loop.webp';
+  var useImage = window.matchMedia('(pointer: coarse)').matches;
+  var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var packInView = false;
+
+  function showImageLoop() {
+    if (canPlayPack() && poster.getAttribute('src') !== loopImage) poster.src = loopImage;
+    film.classList.remove('visible');
+  }
+  poster.addEventListener('error', function () {
+    if (poster.getAttribute('src') === loopImage) poster.src = staticImage;
+  });
+  var replayTimer;
+  film.muted = true;
+
+  function canPlayPack() {
+    return packInView && !document.hidden && !motionPreference.matches &&
+      !navigator.connection?.saveData;
+  }
+
+  function playPack() {
+    film.play().catch(function () {
+      if (canPlayPack() && film.paused) {
+        useImage = true;
+        showImageLoop();
+      }
+    });
+  }
+
+  function syncPack() {
+    clearTimeout(replayTimer);
+    if (!canPlayPack()) {
+      film.pause();
+      if (poster.getAttribute('src') !== staticImage) poster.src = staticImage;
+      if (motionPreference.matches) film.classList.remove('visible');
+      return;
+    }
+    if (useImage) { showImageLoop(); return; }
+    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
+    if (film.ended) {
+      replayTimer = setTimeout(function () {
+        if (canPlayPack()) playPack();
+      }, 3000);
+    } else if (film.paused) {
+      playPack();
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      packInView = entries[entries.length - 1].intersectionRatio >= 0.2;
+      syncPack();
+    }, { threshold: 0.2 }).observe(film.parentElement);
+    film.addEventListener('playing', function () { film.classList.add('visible'); });
+    film.addEventListener('ended', syncPack);
+    film.addEventListener('error', function () { useImage = true; showImageLoop(); });
+    document.addEventListener('visibilitychange', syncPack);
+    motionPreference.addEventListener('change', syncPack);
+  }
+
+})();
+</script>
   <section class="section work" id="work" aria-labelledby="workTitle">
     <div class="shell">
       <div class="sectionHead">
@@ -1203,51 +1270,6 @@ button,input{font:inherit;color:inherit}
     var el = e.target.closest ? e.target.closest('[data-region]') : null;
     if (el) setRegion(el.getAttribute('data-region'), true);
   });
-
-  var film = document.getElementById('packFilm');
-  var packInView = false;
-  var replayTimer;
-  film.muted = true;
-
-  function canPlayPack() {
-    return packInView && !document.hidden && !motionPreference.matches &&
-      !navigator.connection?.saveData;
-  }
-
-  function playPack() {
-    film.play().catch(function () {
-      if (film.paused && !film.currentTime) film.classList.remove('visible');
-    });
-  }
-
-  function syncPack() {
-    clearTimeout(replayTimer);
-    if (!canPlayPack()) {
-      film.pause();
-      if (motionPreference.matches) film.classList.remove('visible');
-      return;
-    }
-    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
-    if (film.ended) {
-      replayTimer = setTimeout(function () {
-        if (canPlayPack()) playPack();
-      }, 3000);
-    } else if (film.paused) {
-      playPack();
-    }
-  }
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      packInView = entries[entries.length - 1].intersectionRatio >= 0.2;
-      syncPack();
-    }, { threshold: 0.2 }).observe(film.parentElement);
-    film.addEventListener('playing', function () { film.classList.add('visible'); });
-    film.addEventListener('ended', syncPack);
-    film.addEventListener('error', function () { film.classList.remove('visible'); });
-    document.addEventListener('visibilitychange', syncPack);
-    motionPreference.addEventListener('change', syncPack);
-  }
 
   /* ---------- mobile sticky bar: hidden while hero buttons or the form are on screen ---------- */
   var sticky = document.getElementById('stickyBar');
