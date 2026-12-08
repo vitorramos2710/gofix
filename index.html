@@ -1205,49 +1205,46 @@ button,input{font:inherit;color:inherit}
   });
 
   var film = document.getElementById('packFilm');
-  var stage = film.parentElement;
-  var nearby = false;
-  var frameRequest = 0;
+  var packInView = false;
+  var replayTimer;
+  film.muted = true;
 
-  function updatePackFrame() {
-    frameRequest = 0;
-    if (!nearby || document.hidden || motionPreference.matches || film.seeking ||
-        !Number.isFinite(film.duration)) return;
-    var bounds = stage.getBoundingClientRect();
-    var distance = window.innerHeight + bounds.height;
-    var progress = (window.innerHeight - bounds.top) / distance;
-    // Leave a short hold at either end so the assembled pack stays visible.
-    progress = Math.min(1, Math.max(0, (progress - 0.16) / 0.68));
-    var time = progress * Math.max(0, film.duration - 1 / 24);
-    if (Math.abs(time - film.currentTime) >= 1 / 30) film.currentTime = time;
+  function canPlayPack() {
+    return packInView && !document.hidden && !motionPreference.matches &&
+      !navigator.connection?.saveData;
   }
-  function requestPackFrame() {
-    if (nearby && !frameRequest) frameRequest = requestAnimationFrame(updatePackFrame);
+
+  function playPack() {
+    film.play().catch(function () {
+      if (film.paused && !film.currentTime) film.classList.remove('visible');
+    });
   }
+
   function syncPack() {
-    if (motionPreference.matches) {
-      film.classList.remove('visible');
+    clearTimeout(replayTimer);
+    if (!canPlayPack()) {
+      film.pause();
+      if (motionPreference.matches) film.classList.remove('visible');
       return;
     }
-    if (!nearby) return;
-    if (!film.hasAttribute('src') && !navigator.connection?.saveData) {
-      film.src = 'battery/module-repair.mp4';
-      film.preload = 'auto';
-      film.load();
+    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
+    if (film.ended) {
+      replayTimer = setTimeout(function () {
+        if (canPlayPack()) playPack();
+      }, 3000);
+    } else if (film.paused) {
+      playPack();
     }
-    if (film.readyState >= 2) film.classList.add('visible');
-    requestPackFrame();
   }
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      nearby = entries[0].isIntersecting;
+      packInView = entries[entries.length - 1].intersectionRatio >= 0.2;
       syncPack();
-    }, { rootMargin: '240px 0px' }).observe(stage);
-    film.addEventListener('loadeddata', syncPack);
-    film.addEventListener('seeked', requestPackFrame);
+    }, { threshold: 0.2 }).observe(film.parentElement);
+    film.addEventListener('playing', function () { film.classList.add('visible'); });
+    film.addEventListener('ended', syncPack);
     film.addEventListener('error', function () { film.classList.remove('visible'); });
-    window.addEventListener('scroll', requestPackFrame, { passive: true });
-    window.addEventListener('resize', requestPackFrame);
     document.addEventListener('visibilitychange', syncPack);
     motionPreference.addEventListener('change', syncPack);
   }
