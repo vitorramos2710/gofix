@@ -486,6 +486,7 @@ button,input{font:inherit;color:inherit}
   .stickyBar .btn{min-height:50px;padding:0 16px}
 }
 </style>
+<link rel="stylesheet" href="battery/pack.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -518,7 +519,7 @@ button,input{font:inherit;color:inherit}
     <nav class="nav" aria-label="Main">
       <a href="#areas">Service areas</a>
       <a href="#pricing">Pricing</a>
-      <a href="#work">Our work</a>
+      <a href="#work">Local services</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="headerActions">
@@ -600,18 +601,7 @@ button,input{font:inherit;color:inherit}
           </div>
         </fieldset>
 
-        <div class="msgPreview">
-          <p class="msgLabel" id="msgLabel">Your text will say</p>
-          <p class="msgText" id="msgText" aria-labelledby="msgLabel"></p>
-        </div>
-
-        <a class="btn btn-lime btn-block" id="sendBtn" href="sms:+16574782947?&amp;body=Hi%20Go%20Fix%20Today%2C%20my%20hybrid%20battery%20needs%20help.%0AVehicle%3A%20%0ACity%3A%20">Open my text message</a>
-        <p class="formHint">Your messaging app opens with this text. Tap send and we reply by text.</p>
-        <p class="desktopTip">On a computer? Copy the message and text it to (657) 478-2947 from your phone.</p>
-        <div class="formAlt">
-          <button type="button" class="linkBtn" id="copyBtn">Copy message</button>
-          <a href="tel:+16574782947" data-place="form">Call instead</a>
-        </div>
+        <a class="btn btn-lime btn-block quoteBtn" id="sendBtn" href="sms:+16574782947?&amp;body=Hi%20Go%20Fix%20Today%2C%20my%20hybrid%20battery%20needs%20help.%0AVehicle%3A%20%0ACity%3A%20">Get my free quote<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="formStatus" id="formStatus" role="status" aria-live="polite"></p>
       </form>
       <div class="optionsAside">
@@ -640,7 +630,7 @@ button,input{font:inherit;color:inherit}
           <button type="button" class="regionTab" data-region="vc" aria-pressed="false">Ventura County</button>
         </div>
         <div class="mapFrame">
-<svg id="areaMap" class="mapSvg" viewBox="0 0 1000 768" role="img" aria-labelledby="mapT mapD" xmlns="http://www.w3.org/2000/svg">
+<svg id="areaMap" class="mapSvg" viewBox="0 0 1000 768" role="group" aria-labelledby="mapT mapD" xmlns="http://www.w3.org/2000/svg">
 <title id="mapT">Go Fix Today service area map</title>
 <desc id="mapD">Map of Southern California from Ventura County to Orange County. Soft highlighted areas show where Go Fix Today regularly provides mobile hybrid battery service: parts of Ventura County around Thousand Oaks, Los Angeles County, the South Bay and Orange County. The highlights are approximate, not exact service limits. Availability depends on city and schedule.</desc>
 <defs><clipPath id="gfLand"><path d="M-287.5,60.2 C-271.9,66.5 -224.0,82.8 -193.8,97.8 C-163.5,112.9 -127.1,136.7 -106.3,150.5 C-85.4,164.3 -77.1,169.3 -68.7,180.6 C-60.4,191.9 -59.9,206.9 -56.3,218.2 C-52.6,229.5 -52.1,240.6 -46.9,248.3 C-41.7,256.1 -35.9,258.0 -25.0,264.9 C-14.1,271.8 5.2,282.4 18.8,289.7 C32.3,297.0 44.8,303.5 56.3,308.5 C67.7,313.5 77.6,315.8 87.5,319.8 C97.4,323.8 107.3,328.8 115.6,332.6 C124.0,336.4 127.6,338.9 137.5,342.4 C147.4,345.9 163.5,350.0 175.0,353.7 C186.5,357.3 198.5,360.6 206.2,364.2 C214.0,367.9 215.5,376.0 221.3,375.5 C227.0,375.0 232.7,364.8 240.6,361.2 C248.5,357.6 258.9,355.7 268.7,353.7 C278.6,351.7 288.5,350.4 300.0,349.2 C311.5,347.9 327.1,346.4 337.5,346.2 C347.9,345.9 354.2,346.8 362.5,347.7 C370.8,348.5 380.2,349.2 387.5,351.4 C394.8,353.7 401.8,358.2 406.2,361.2 C410.7,364.2 410.8,365.5 414.4,369.5 C417.9,373.5 423.4,379.8 427.5,385.3 C431.6,390.8 434.8,395.3 438.8,402.6 C442.7,409.9 447.1,420.2 451.2,428.9 C455.4,437.7 460.0,446.7 463.7,455.3 C467.5,463.8 471.0,473.2 473.7,480.1 C476.5,487.0 478.8,490.8 480.0,496.7 C481.3,502.6 482.6,509.8 481.2,515.5 C479.9,521.1 475.2,524.9 471.9,530.5 C468.5,536.2 462.0,543.1 461.3,549.3 C460.5,555.6 463.3,562.8 467.5,568.1 C471.7,573.5 478.7,578.3 486.2,581.7 C493.7,585.1 504.0,586.1 512.5,588.5 C521.0,590.8 530.7,595.2 537.5,596.0 C544.3,596.7 547.9,595.7 553.1,593.0 C558.3,590.2 563.0,583.9 568.7,579.4 C574.5,574.9 581.3,569.3 587.5,565.9 C593.8,562.5 599.0,560.2 606.3,559.1 C613.5,558.0 624.5,558.5 631.2,559.1 C638.0,559.7 641.7,560.7 646.9,562.9 C652.1,565.0 656.8,567.9 662.5,571.9 C668.2,575.9 675.0,580.7 681.3,587.0 C687.5,593.2 692.7,601.5 700.0,609.5 C707.3,617.6 717.2,628.0 725.0,635.1 C732.8,642.3 740.1,646.9 746.9,652.4 C753.6,657.9 758.3,663.8 765.6,668.2 C772.9,672.6 783.6,675.8 790.6,678.8 C797.6,681.8 801.3,682.5 807.5,686.3 C813.8,690.1 820.0,695.6 828.1,701.3 C836.3,707.1 847.2,713.4 856.2,720.9 C865.3,728.4 874.0,737.2 882.5,746.5 C891.0,755.8 899.9,769.9 907.5,776.6 C915.1,783.2 919.5,781.6 928.1,786.4 C936.8,791.1 950.0,797.0 959.4,805.2 C968.8,813.3 968.2,819.0 984.4,835.3 C1000.5,851.6 1044.3,891.7 1056.3,903.0 L1225.0,978.3 L1225.0,-301.0 L-400.0,-301.0 Z"/></clipPath>
@@ -700,7 +690,7 @@ button,input{font:inherit;color:inherit}
 <g class="city" data-region="la" data-city="Burbank"><circle class="dot" cx="531.9" cy="240.1" r="5"/><text class="lbl minor" x="531.9" y="240.1" dx=".45em" dy="-.5em" text-anchor="start">Burbank</text></g>
 <g class="city" data-region="la" data-city="Glendale"><circle class="dot" cx="565.6" cy="269.0" r="5"/><text class="lbl minor" x="565.6" y="269.0" dx="-.45em" dy="1.15em" text-anchor="end">Glendale</text></g>
 <g class="city" data-region="la" data-city="Pasadena"><circle class="dot" cx="634.7" cy="265.0" r="5"/><text class="lbl anchor" x="634.7" y="265.0" dx=".7em" dy=".35em" text-anchor="start">Pasadena</text></g>
-<g class="city" data-region="la" data-city="Los Angeles"><circle class="dot" cx="572.7" cy="337.0" r="5"/><text class="lbl anchor" x="572.7" y="337.0" dx=".7em" dy=".35em" text-anchor="start">Los Angeles</text></g>
+<a href="service-areas/los-angeles.html" aria-label="Explore mobile service in Los Angeles" class="city" data-region="la" data-city="Los Angeles"><circle cx="572.7" cy="337" r="18" fill="transparent"/><circle class="jobDot" cx="572.7" cy="337.0" r="5"/><text class="lbl anchor" x="572.7" y="337.0" dx=".7em" dy=".35em" text-anchor="start">Los Angeles</text></a>
 <g class="city" data-region="la" data-city="Santa Monica"><circle class="dot" cx="418.0" cy="361.6" r="5"/><text class="lbl anchor" x="418.0" y="361.6" dx="-.7em" dy=".35em" text-anchor="end">Santa Monica</text></g>
 <g class="city" data-region="la" data-city="Malibu"><circle class="dot" cx="262.5" cy="338.6" r="5"/><text class="lbl minor" x="262.5" y="338.6" dx="0" dy="-.8em" text-anchor="middle">Malibu</text></g>
 <g class="city" data-region="la" data-city="Culver City"><circle class="dot" cx="477.2" cy="360.4" r="5"/><text class="lbl minor" x="477.2" y="360.4" dx=".45em" dy="1.15em" text-anchor="start">Culver City</text></g>
@@ -723,6 +713,7 @@ button,input{font:inherit;color:inherit}
 <g class="north" aria-hidden="true" transform="translate(179.0 702)"><path d="M0,-16 L6,4 L0,0 L-6,4 Z"/><text y="20" text-anchor="middle">N</text></g>
 </svg>
         </div>
+        <a class="mapServiceLink" href="service-areas/los-angeles.html">Los Angeles service details <span aria-hidden="true">→</span></a>
         <ul class="mapLegend" aria-label="Map key">
           <li><span class="lgArea" aria-hidden="true"></span>Where we regularly work, not exact limits</li>
           <li><span class="lgDot" aria-hidden="true"></span>Cities we visit often</li>
@@ -745,7 +736,7 @@ button,input{font:inherit;color:inherit}
       </div>
       <div class="priceGrid">
         <article class="priceCard">
-          <h3>Mobile diagnostic</h3>
+          <h3 id="mobile-diagnostic">Mobile diagnostic</h3>
           <p class="priceFor">Start here</p>
           <p class="priceBig"><span class="was"><span class="sr">Regular price </span>$150</span><span>$0</span></p>
           <p class="priceSub">with approved repair or replacement</p>
@@ -757,7 +748,7 @@ button,input{font:inherit;color:inherit}
           <p class="priceFine">The $150 visit is credited in full when you go ahead with repair or replacement. Without service, the visit is $150.</p>
         </article>
         <article class="priceCard">
-          <h3>Hybrid battery repair</h3>
+          <h3 id="battery-repair">Hybrid battery repair</h3>
           <p class="priceFor">When only some modules are weak</p>
           <p class="priceBig"><span class="from">from</span>$450<span class="plus">+ cells</span></p>
           <p class="priceSub">Cells priced by how many your pack needs</p>
@@ -769,7 +760,7 @@ button,input{font:inherit;color:inherit}
           <p class="priceFine">We confirm the number of cells and the total after the diagnostic, before starting.</p>
         </article>
         <article class="priceCard">
-          <h3>Full replacement</h3>
+          <h3 id="battery-replacement">Full replacement</h3>
           <p class="priceFor">When the pack is heavily worn</p>
           <p class="priceBig">$1,300</p>
           <p class="priceSub">Installed at your location</p>
@@ -785,36 +776,72 @@ button,input{font:inherit;color:inherit}
     </div>
   </section>
 
+  <section class="repairShowcase" id="why-test" aria-labelledby="whyTitle">
+    <div class="shell repairLayout">
+      <div class="repairCopy">
+        <h2 id="whyTitle">Inside a Prius battery repair.</h2>
+      </div>
+      <div class="packStage">
+        <img src="battery/module-repair.webp" loading="lazy" width="960" height="600" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
+        <video id="packFilm" muted playsinline preload="none" aria-hidden="true"></video>
+      </div>
+    </div>
+  </section>
+
   <section class="section work" id="work" aria-labelledby="workTitle">
     <div class="shell">
       <div class="sectionHead">
-        <h2 id="workTitle">Recent hybrid battery jobs.</h2>
+        <h2 id="workTitle">Hybrid battery services</h2>
+        <p>Compare your options and explore recent service visits near you.</p>
       </div>
-      <div class="workGrid">
-        <article class="visit">
-          <img src="culver-city.jpg" alt="Battery pack on a worktable beside the open Prius c hatch" width="810" height="1080" loading="lazy" decoding="async">
-          <p class="jobCity">Culver City, CA</p>
-          <h3 class="jobModel">2015 Toyota Prius C</h3>
-          <p class="jobService">Full hybrid battery replacement</p>
-        </article>
-        <article class="visit">
-          <img src="huntington-beach.jpg" alt="Open Prius hatch with the battery pack illuminated at night" width="810" height="1080" loading="lazy" decoding="async">
-          <p class="jobCity">Huntington Beach, CA</p>
-          <h3 class="jobModel">2013 Toyota Prius</h3>
-          <p class="jobService">Full hybrid battery replacement at night</p>
-        </article>
-        <article class="visit">
-          <img src="pasadena.jpg" alt="Exposed hybrid battery inside the open Lexus CT hatch" width="810" height="1080" loading="lazy" decoding="async">
-          <p class="jobCity">Pasadena, CA</p>
-          <h3 class="jobModel">2013 Lexus CT</h3>
-          <p class="jobService">Full hybrid battery replacement</p>
-        </article>
-        <article class="visit">
-          <img src="garden-grove.jpg" alt="Battery pack visible in the rear cargo area under a work light" width="810" height="1080" loading="lazy" decoding="async">
-          <p class="jobCity">Garden Grove, CA</p>
-          <h3 class="jobModel">2015 Toyota Prius</h3>
-          <p class="jobService">Hybrid battery repair</p>
-        </article>
+      <div class="serviceOverview">
+        <a class="serviceFeature" href="service-areas/los-angeles.html">
+          <img src="los-angeles-prius-hybrid-battery.webp" width="1086" height="1448" loading="lazy" alt="Hybrid battery visible through the open hatch of a white Prius">
+          <span><strong>Los Angeles</strong><small>Explore mobile Prius battery service →</small></span>
+        </a>
+      <nav class="serviceLinks" aria-label="Hybrid battery services">
+        <a href="#mobile-diagnostic">Battery diagnostics</a>
+        <a href="#battery-repair">Module repair</a>
+        <a href="#battery-replacement">Full pack replacement</a>
+        <a href="#cells">Reconditioned modules</a>
+      </nav>
+      </div>
+      <h3 class="visitHeading">Recent service visits</h3>
+      <div class="countyGrid">
+        <div class="county"><h4>Los Angeles County</h4><ul>
+          <li><a class="localCase" href="jobs/culver-city-prius-c-hybrid-battery-replacement.html">
+            <img src="culver-city.jpg" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Culver City</strong><small>2015 Toyota Prius C · battery replacement</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="localCase" href="jobs/pasadena-lexus-ct-hybrid-battery-replacement.html">
+            <img src="pasadena.jpg" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Pasadena</strong><small>2013 Lexus CT · battery replacement</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="localCase" href="jobs/lancaster-prius-hybrid-battery-replacement.html">
+            <img src="lancaster.webp" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Lancaster</strong><small>2015 Toyota Prius · full battery replacement</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="localCase" href="jobs/sylmar-prius-hybrid-battery-replacement.html">
+            <img src="sylmar.webp" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Sylmar</strong><small>2013 Toyota Prius · full battery replacement</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+        </ul></div>
+        <div class="county"><h4>Orange County</h4><ul>
+          <li><a class="localCase" href="jobs/garden-grove-prius-hybrid-battery-repair.html">
+            <img src="garden-grove.jpg" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Garden Grove</strong><small>2015 Toyota Prius · battery repair</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+          <li><a class="localCase" href="jobs/huntington-beach-prius-hybrid-battery-replacement.html">
+            <img src="huntington-beach.jpg" width="72" height="80" loading="lazy" alt="">
+            <span><strong>Huntington Beach</strong><small>2013 Toyota Prius · battery replacement</small></span>
+            <span class="direction" aria-hidden="true">↗</span>
+          </a></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -899,8 +926,8 @@ button,input{font:inherit;color:inherit}
       <div>
         <h3>Service areas</h3>
         <div class="areaCols">
-          <div><h4>Los Angeles County</h4><ul><li>Los Angeles</li><li>Long Beach</li><li>Santa Monica</li><li>Santa Clarita</li><li>Malibu (90265)</li><li>Pasadena</li><li>Glendale</li><li>Burbank</li><li>Van Nuys</li><li>Culver City</li><li>Inglewood</li><li>Downey</li><li>Whittier</li></ul></div>
-          <div><h4>Orange County</h4><ul><li>Anaheim</li><li>Santa Ana</li><li>Huntington Beach</li><li>Garden Grove</li><li>Irvine (92620)</li><li>Fullerton</li><li>Costa Mesa</li><li>Westminster</li></ul></div>
+          <div><h4>Los Angeles County</h4><ul><li><a href="service-areas/los-angeles.html">Los Angeles</a></li><li>Long Beach</li><li>Santa Monica</li><li>Santa Clarita</li><li>Malibu (90265)</li><li><a href="jobs/pasadena-lexus-ct-hybrid-battery-replacement.html">Pasadena</a></li><li>Glendale</li><li>Burbank</li><li>Van Nuys</li><li><a href="jobs/culver-city-prius-c-hybrid-battery-replacement.html">Culver City</a></li><li>Inglewood</li><li>Downey</li><li><a href="jobs/lancaster-prius-hybrid-battery-replacement.html">Lancaster</a></li><li><a href="jobs/sylmar-prius-hybrid-battery-replacement.html">Sylmar</a></li><li>Whittier</li></ul></div>
+          <div><h4>Orange County</h4><ul><li>Anaheim</li><li>Santa Ana</li><li><a href="jobs/huntington-beach-prius-hybrid-battery-replacement.html">Huntington Beach</a></li><li><a href="jobs/garden-grove-prius-hybrid-battery-repair.html">Garden Grove</a></li><li>Irvine (92620)</li><li>Fullerton</li><li>Costa Mesa</li><li>Westminster</li></ul></div>
           <div><h4>South Bay and Ventura County</h4><ul><li>Torrance and nearby South Bay cities</li><li>Thousand Oaks</li><li>Nearby Southern California areas: text to confirm</li></ul></div>
         </div>
       </div>
@@ -947,7 +974,6 @@ button,input{font:inherit;color:inherit}
   ===================================================================== */
   var PREVIEW = false;
   var PHONE = '+16574782947';
-  var PHONE_DISPLAY = '(657) 478-2947';
 
   var ADS_ID = 'AW-17973103075';
   // Existing label from the current site (was QUIZ_CONVERSION). Unchanged.
@@ -1074,9 +1100,7 @@ button,input{font:inherit;color:inherit}
   var form = document.getElementById('leadForm');
   var yearEl = document.getElementById('fYear');
   var cityEl = document.getElementById('fCity');
-  var msgEl = document.getElementById('msgText');
   var sendBtn = document.getElementById('sendBtn');
-  var copyBtn = document.getElementById('copyBtn');
   var statusEl = document.getElementById('formStatus');
   var state = { model: '', year: '', city: '', symptoms: [] };
   var attempted = false, started = false, converted = false;
@@ -1129,7 +1153,6 @@ button,input{font:inherit;color:inherit}
   function setStatus(text) { statusEl.textContent = text; }
   function refresh() {
     readForm();
-    msgEl.textContent = buildMessage(true);
     sendBtn.setAttribute('href', smsHref(buildMessage(false)));
     if (attempted) validate(true);
   }
@@ -1174,31 +1197,8 @@ button,input{font:inherit;color:inherit}
     convert(FORM_CONVERSION, FORM_CONVERSION_VALUE, leadTransactionId(), function () { window.location.href = href; });
   });
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
-      document.body.removeChild(ta);
-    });
-  }
-  copyBtn.addEventListener('click', function () {
-    refresh();
-    attempted = true;
-    var r = validate(true);
-    if (!r.ok) { setStatus('Add the missing details first.'); focusFirstInvalid(r); return; }
-    copyText(buildMessage(false)).then(function () {
-      setStatus('Message copied. Text it to ' + PHONE_DISPLAY + '.');
-      track('sms_copy', { lead_type: 'hybrid_battery' });
-    }, function () {
-      setStatus('Copy did not work here. Select the message above and copy it.');
-    });
-  });
-
   /* ---------- service area map ---------- */
-  var CITY_DATA = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach"]}, "sb": {"name": "South Bay", "cities": ["Torrance"]}, "oc": {"name": "Orange County", "cities": ["Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]};
+  var CITY_DATA = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Lancaster", "Sylmar"]}, "sb": {"name": "South Bay", "cities": ["Torrance"]}, "oc": {"name": "Orange County", "cities": ["Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine", "Lancaster", "Sylmar"]};
   var mapSvg = document.getElementById('areaMap');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.regionTab'));
   var chipsEl = document.getElementById('cityChips');
@@ -1240,9 +1240,36 @@ button,input{font:inherit;color:inherit}
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { setRegion(t.getAttribute('data-region')); }); });
   mapSvg.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href]')) return;
     var el = e.target.closest ? e.target.closest('[data-region]') : null;
     if (el) setRegion(el.getAttribute('data-region'), true);
   });
+
+  // Keep the last decoded frame on screen after the single playback.
+  var film = document.getElementById('packFilm');
+  if ('IntersectionObserver' in window) {
+    var inView = false;
+    var finished = false;
+    function syncFilm() {
+      if (finished || film.ended) return;
+      if (!inView || document.hidden || motionPreference.matches ||
+          (navigator.connection && navigator.connection.saveData)) {
+        film.pause();
+        return;
+      }
+      if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
+      if (film.paused) film.play().catch(function () {});
+    }
+    film.addEventListener('playing', function () { film.classList.add('visible'); });
+    film.addEventListener('ended', function () { finished = true; });
+    film.addEventListener('error', function () { film.classList.remove('visible'); });
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].intersectionRatio >= 0.45;
+      syncFilm();
+    }, { threshold: [0, 0.45] }).observe(film);
+    document.addEventListener('visibilitychange', syncFilm);
+    motionPreference.addEventListener('change', syncFilm);
+  }
 
   /* ---------- mobile sticky bar: hidden while hero buttons or the form are on screen ---------- */
   var sticky = document.getElementById('stickyBar');
