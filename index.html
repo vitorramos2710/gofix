@@ -792,6 +792,9 @@ button,input{font:inherit;color:inherit}
   var frameRequest;
   var frameClock = null;
   var playback = 'native';
+  var filmURL = 'battery/module-repair.mp4?v=hd2';
+  var startupTimer;
+  var retriedDownload = false;
   film.muted = true;
 
   function canPlayPack() {
@@ -801,8 +804,24 @@ button,input{font:inherit;color:inherit}
   function loadFilm() {
     if (!film.hasAttribute('src')) {
       film.preload = 'auto';
-      film.src = 'battery/module-repair.mp4';
+      film.src = filmURL;
     }
+  }
+
+  // Some mobile media loaders stall on range requests before decoding a frame.
+  function recoverStartup() {
+    if (retriedDownload || film.readyState >= 2 || !canPlayPack()) return;
+    retriedDownload = true;
+    fetch(filmURL).then(function (response) {
+      if (!response.ok) throw new Error('Battery film unavailable');
+      return response.blob();
+    }).then(function (blob) {
+      if (film.readyState >= 2) return;
+      film.src = URL.createObjectURL(blob);
+      syncPack();
+    }).catch(function () {
+      if (film.readyState < 2) { playback = 'image'; syncPack(); }
+    });
   }
 
   // If autoplay is denied, present frames from the same HD file on a clock.
@@ -829,6 +848,7 @@ button,input{font:inherit;color:inherit}
 
   function syncPack() {
     clearTimeout(replayTimer);
+    clearTimeout(startupTimer);
     cancelAnimationFrame(frameRequest);
     frameClock = null;
     if (!canPlayPack()) {
@@ -843,6 +863,7 @@ button,input{font:inherit;color:inherit}
       return;
     }
     loadFilm();
+    if (!retriedDownload && film.readyState < 2) startupTimer = setTimeout(recoverStartup, 3500);
     film.classList.add('visible');
     if (playback === 'frames') {
       frameRequest = requestAnimationFrame(advanceFrame);
