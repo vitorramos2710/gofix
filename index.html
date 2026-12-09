@@ -775,7 +775,7 @@ button,input{font:inherit;color:inherit}
       </div>
       <div class="packStage">
         <img id="packPoster" src="battery/module-repair.webp" width="1440" height="900" alt="A 28-module Prius pack. The animation shows two weak modules replaced and the pack reassembled.">
-        <video id="packFilm" muted playsinline preload="none" aria-hidden="true"></video>
+        <video id="packFilm" muted playsinline preload="none" poster="battery/module-repair.webp" aria-hidden="true"></video>
       </div>
     </div>
   </section>
@@ -786,45 +786,67 @@ button,input{font:inherit;color:inherit}
   var poster = document.getElementById('packPoster');
   var staticImage = poster.getAttribute('src');
   var loopImage = 'battery/module-repair-loop.webp';
-  var useImage = window.matchMedia('(pointer: coarse)').matches;
   var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   var packInView = false;
-
-  function showImageLoop() {
-    if (canPlayPack() && poster.getAttribute('src') !== loopImage) poster.src = loopImage;
-    film.classList.remove('visible');
-  }
-  poster.addEventListener('error', function () {
-    if (poster.getAttribute('src') === loopImage) poster.src = staticImage;
-  });
   var replayTimer;
+  var frameRequest;
+  var frameClock = null;
+  var playback = 'native';
   film.muted = true;
 
   function canPlayPack() {
-    return packInView && !document.hidden && !motionPreference.matches &&
-      !navigator.connection?.saveData;
+    return packInView && !document.hidden && !motionPreference.matches;
+  }
+
+  function loadFilm() {
+    if (!film.hasAttribute('src')) {
+      film.preload = 'auto';
+      film.src = 'battery/module-repair.mp4';
+    }
+  }
+
+  // If autoplay is denied, present frames from the same HD file on a clock.
+  function advanceFrame(now) {
+    if (!canPlayPack() || playback !== 'frames') return;
+    if (Number.isFinite(film.duration) && film.readyState >= 2) {
+      if (frameClock === null) frameClock = now - film.currentTime * 1000;
+      var elapsed = ((now - frameClock) / 1000) % (film.duration + 3);
+      var target = Math.min(Math.floor(elapsed * 24) / 24, film.duration - 1 / 24);
+      if (!film.seeking && Math.abs(target - film.currentTime) >= 1 / 25) {
+        film.currentTime = Math.max(0, target);
+      }
+    }
+    frameRequest = requestAnimationFrame(advanceFrame);
   }
 
   function playPack() {
-    film.play().catch(function () {
-      if (canPlayPack() && film.paused) {
-        useImage = true;
-        showImageLoop();
-      }
+    film.play().catch(function (error) {
+      if (error.name === 'AbortError' || !canPlayPack()) return;
+      playback = 'frames';
+      syncPack();
     });
   }
 
   function syncPack() {
     clearTimeout(replayTimer);
+    cancelAnimationFrame(frameRequest);
+    frameClock = null;
     if (!canPlayPack()) {
       film.pause();
       if (poster.getAttribute('src') !== staticImage) poster.src = staticImage;
       if (motionPreference.matches) film.classList.remove('visible');
       return;
     }
-    if (useImage) { showImageLoop(); return; }
-    if (!film.hasAttribute('src')) film.src = 'battery/module-repair.mp4';
-    if (film.ended) {
+    if (playback === 'image') {
+      film.classList.remove('visible');
+      if (poster.getAttribute('src') !== loopImage) poster.src = loopImage;
+      return;
+    }
+    loadFilm();
+    film.classList.add('visible');
+    if (playback === 'frames') {
+      frameRequest = requestAnimationFrame(advanceFrame);
+    } else if (film.ended) {
       replayTimer = setTimeout(function () {
         if (canPlayPack()) playPack();
       }, 3000);
@@ -838,9 +860,19 @@ button,input{font:inherit;color:inherit}
       packInView = entries[entries.length - 1].intersectionRatio >= 0.2;
       syncPack();
     }, { threshold: 0.2 }).observe(film.parentElement);
-    film.addEventListener('playing', function () { film.classList.add('visible'); });
+    var warmup = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; }) &&
+          !motionPreference.matches && !(navigator.connection && navigator.connection.saveData)) {
+        loadFilm();
+        warmup.disconnect();
+      }
+    }, { rootMargin: '480px 0px' });
+    warmup.observe(film.parentElement);
+    poster.addEventListener('error', function () {
+      if (poster.getAttribute('src') === loopImage) poster.src = staticImage;
+    });
     film.addEventListener('ended', syncPack);
-    film.addEventListener('error', function () { useImage = true; showImageLoop(); });
+    film.addEventListener('error', function () { playback = 'image'; syncPack(); });
     document.addEventListener('visibilitychange', syncPack);
     motionPreference.addEventListener('change', syncPack);
   }
