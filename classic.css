@@ -185,3 +185,46 @@ body:has(#panel[open]){overflow:hidden}
  #leadForm .row2,#leadForm .vehicleGrid{grid-template-columns:1fr}
  #leadForm .row2{gap:0}
 }
+
+/* Vehicle picker */
+#options{background:#f3f5f1}
+#options .optionsGrid{max-width:840px}
+#options .optionsHead{margin:0 auto 20px;text-align:left}
+#options .optionsHead p{margin-top:4px;font-size:17px;color:#48544c}
+#leadForm{margin:0;padding:0;background:transparent;border:0}
+#leadForm .vehicleGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#leadForm .vehicleGrid .choice{background:#fff;border:1px solid #bbc5bb;border-radius:13px;box-shadow:0 2px 3px #16291b07;flex-direction:column;justify-content:center;gap:4px;padding:15px 5px 11px;scroll-margin:110px}
+#leadForm .vehicleGrid .choice:last-child{grid-column:1/-1;flex-direction:row;padding:10px 30px;min-height:48px}
+#leadForm .vehicleGrid .choice span{font-size:17px;font-weight:600;letter-spacing:-.4px;text-align:center}
+#leadForm .vehicleGrid input{appearance:none;position:absolute;inset:10px 10px auto auto;width:18px;height:18px;border:1.5px solid #89978d;background:white;border-radius:50%;cursor:pointer}
+#leadForm .vehicleGrid .choice:last-child input{top:calc(50% - 9px)}
+#leadForm .vehicleGrid input:checked{background:#233922;border-color:#233922}
+#leadForm .vehicleGrid input:checked:after{content:'';display:block;width:8px;height:4px;border-left:2px solid #d4fa4e;border-bottom:2px solid #d4fa4e;transform:rotate(-45deg);margin:4px 3px}
+#leadForm .vehicleGrid .choice:has(:checked){background:#f3fbdc;border-color:#345022;box-shadow:inset 0 0 0 1px #345022}
+#leadForm .vehicleGrid .choice:hover{border-color:#345022}
+.carIcon{width:min(74%,122px);height:46px;margin-top:8px}
+#leadForm .field{margin-bottom:18px}
+#leadForm .row2{gap:12px}
+#leadForm .row2 label{letter-spacing:-.35px}
+#leadForm .input{min-height:52px;border:1.5px solid #748378;border-radius:10px;background:white}
+#leadForm .input:focus{border-color:#304c23;box-shadow:0 0 0 3px #d0ec89}
+#leadForm .input[aria-invalid=true]{border-color:#9c2515}
+#leadForm .symptoms{margin-bottom:18px}
+#leadForm .symptoms summary{min-height:52px}
+#leadForm .symptoms summary:after{color:#354735}
+#leadForm #sendBtn{border-radius:11px;min-height:54px;font-size:18px}
+.smsHint{font-size:15px;line-height:1.35;text-align:center;margin-top:10px;color:#505d54}
+@media(max-width:740px){
+ #leadForm .vehicleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #leadForm .vehicleGrid .choice{padding:12px 4px 10px}
+ #leadForm .vehicleGrid .choice span{font-size:16px}
+ #leadForm .row2{gap:10px}
+ .carIcon{height:43px;margin-top:9px}
+}
+@media(max-width:359px){
+ #options .shell{padding-inline:12px}
+ #leadForm .vehicleGrid{gap:8px}
+ #leadForm .vehicleGrid input{right:6px;top:6px}
+ #leadForm .vehicleGrid .choice span{font-size:15px}
+}
+@media(forced-colors:active){#leadForm .vehicleGrid input{appearance:auto}}

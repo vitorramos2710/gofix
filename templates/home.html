@@ -556,17 +556,49 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   <section class="section options" id="options" aria-labelledby="optionsTitle">
     <div class="shell optionsGrid">
       <div class="optionsHead sectionHead">
-        <h2 id="optionsTitle">Tell us about your hybrid.</h2>
-        <p>We’ll prepare a text for you to review and send.</p>
+        <h2 id="optionsTitle">Get a quote</h2>
+        <p>Choose your hybrid to get started.</p>
       </div>
       <form class="leadForm" id="leadForm" novalidate aria-labelledby="optionsTitle">
         <fieldset class="field" id="fsVehicle" aria-describedby="errVehicle">
-          <legend>Choose your vehicle</legend>
+          <legend class="sr">Choose your vehicle</legend>
           <div class="vehicleGrid">
-            <label class="choice"><input type="radio" name="vehicle" required value="Prius"><span>Prius</span></label>
-            <label class="choice"><input type="radio" name="vehicle" required value="Prius C"><span>Prius C</span></label>
-            <label class="choice"><input type="radio" name="vehicle" required value="Prius V"><span>Prius V</span></label>
-            <label class="choice"><input type="radio" name="vehicle" required value="Lexus CT 200h"><span>Lexus CT 200h</span></label>
+            <label class="choice"><input type="radio" name="vehicle" required value="Prius"><svg class="carIcon" viewBox="0 0 180 66" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="paint0" x2="0" y2="1"><stop stop-color="#98a6a5"/><stop offset=".43" stop-color="#f1f6f5"/><stop offset=".62" stop-color="#adb9ba"/><stop offset=".85" stop-color="#dce3e2"/><stop offset="1" stop-color="#6c7979"/></linearGradient></defs>
+ <ellipse cx="90" cy="58" rx="79" ry="3.5" fill="#182221" opacity=".13"/>
+ <path d="M13 29 L11 20 Q55 4 79 6 Q99 6 137 29 Q163 31 168 38 L171 51 L158 54 H17 L10 49 V39Z" fill="url(#paint0)" stroke="#334044" stroke-width="1.7"/>
+ <path d="M23 22 Q54 10 75 9 L72 26 Z M80 9 Q99 9 129 28 L78 26Z" fill="#223033"/><path d="M52 10L66 9 54 24 41 23ZM90 13L99 16 91 26 80 25Z" fill="#fff" opacity=".14"/>
+ <path d="M44 33L135 31 M48 50L123 47 M74 28L75 50M38 27L47 50 M118 30L115 49" stroke="#697574" fill="none"/>
+ <path d="M13 28l17 2-7 6h-10Z" fill="#b73930"/><path d="M144 32l20 4 2 5-13-2Z" fill="white" stroke="#586567"/>
+ <path d="M44 53H127M157 49h12" stroke="#23302f" stroke-width="3"/>
+ <path d="M57 31h7m17 0h7m24-4h8" stroke="#394545" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="48" r="12" fill="#182122"/><circle cx="32" cy="48" r="7.5" fill="#bac4c3"/><circle cx="32" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/><circle cx="139" cy="48" r="12" fill="#182122"/><circle cx="139" cy="48" r="7.5" fill="#bac4c3"/><circle cx="139" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/></svg><span>Prius</span></label>
+            <label class="choice"><input type="radio" name="vehicle" required value="Prius C"><svg class="carIcon" viewBox="0 0 180 66" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="paint1" x2="0" y2="1"><stop stop-color="#98a6a5"/><stop offset=".43" stop-color="#f1f6f5"/><stop offset=".62" stop-color="#adb9ba"/><stop offset=".85" stop-color="#dce3e2"/><stop offset="1" stop-color="#6c7979"/></linearGradient></defs>
+ <ellipse cx="90" cy="58" rx="62" ry="3.5" fill="#182221" opacity=".13"/>
+ <path d="M24 29 L25 16 L38 6 Q67 1 86 6 Q102 8 128 29 Q156 31 161 38 L164 51 L151 54 H28 L21 49 V39Z" fill="url(#paint1)" stroke="#334044" stroke-width="1.7"/>
+ <path d="M31 18 L41 9 Q55 6 71 7 L70 25 L35 22Z M76 7 Q96 7 121 28 L75 25Z" fill="#223033"/><path d="M52 10L66 9 54 24 41 23ZM90 13L99 16 91 26 80 25Z" fill="#fff" opacity=".14"/>
+ <path d="M54 33L128 31 M58 50L116 47 M74 28L75 50M48 27L57 50 M118 30L115 49" stroke="#697574" fill="none"/>
+ <path d="M24 28l17 2-7 6h-10Z" fill="#b73930"/><path d="M137 32l20 4 2 5-13-2Z" fill="white" stroke="#586567"/>
+ <path d="M54 53H120M150 49h12" stroke="#23302f" stroke-width="3"/>
+ <path d="M57 31h7m17 0h7m24-4h8" stroke="#394545" stroke-width="2.5" stroke-linecap="round"/><circle cx="42" cy="48" r="12" fill="#182122"/><circle cx="42" cy="48" r="7.5" fill="#bac4c3"/><circle cx="42" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/><circle cx="132" cy="48" r="12" fill="#182122"/><circle cx="132" cy="48" r="7.5" fill="#bac4c3"/><circle cx="132" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/></svg><span>Prius C</span></label>
+            <label class="choice"><input type="radio" name="vehicle" required value="Prius V"><svg class="carIcon" viewBox="0 0 180 66" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="paint2" x2="0" y2="1"><stop stop-color="#98a6a5"/><stop offset=".43" stop-color="#f1f6f5"/><stop offset=".62" stop-color="#adb9ba"/><stop offset=".85" stop-color="#dce3e2"/><stop offset="1" stop-color="#6c7979"/></linearGradient></defs>
+ <ellipse cx="90" cy="58" rx="83" ry="3.5" fill="#182221" opacity=".13"/>
+ <path d="M8 29 L14 10 L12 6 Q51 0 85 4 Q104 6 139 29 Q166 31 171 38 L174 51 L161 54 H12 L5 49 V39Z" fill="url(#paint2)" stroke="#334044" stroke-width="1.7"/>
+ <path d="M16 21 L20 9 L45 7 L42 23Z M49 7 L77 7 L76 25 L46 23Z M82 7 Q103 7 131 28 L81 25Z" fill="#223033"/><path d="M52 10L66 9 54 24 41 23ZM90 13L99 16 91 26 80 25Z" fill="#fff" opacity=".14"/>
+ <path d="M43 33L138 31 M47 50L126 47 M74 28L75 50M37 27L46 50 M118 30L115 49" stroke="#697574" fill="none"/>
+ <path d="M8 28l17 2-7 6h-10Z" fill="#b73930"/><path d="M147 32l20 4 2 5-13-2Z" fill="white" stroke="#586567"/>
+ <path d="M43 53H130M160 49h12" stroke="#23302f" stroke-width="3"/>
+ <path d="M57 31h7m17 0h7m24-4h8" stroke="#394545" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="48" r="12" fill="#182122"/><circle cx="31" cy="48" r="7.5" fill="#bac4c3"/><circle cx="31" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/><circle cx="142" cy="48" r="12" fill="#182122"/><circle cx="142" cy="48" r="7.5" fill="#bac4c3"/><circle cx="142" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/></svg><span>Prius V</span></label>
+            <label class="choice"><input type="radio" name="vehicle" required value="Lexus CT 200h"><svg class="carIcon" viewBox="0 0 180 66" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="paint3" x2="0" y2="1"><stop stop-color="#98a6a5"/><stop offset=".43" stop-color="#f1f6f5"/><stop offset=".62" stop-color="#adb9ba"/><stop offset=".85" stop-color="#dce3e2"/><stop offset="1" stop-color="#6c7979"/></linearGradient></defs>
+ <ellipse cx="90" cy="58" rx="75" ry="3.5" fill="#182221" opacity=".13"/>
+ <path d="M13 29 L16 21 L30 11 L26 8 Q65 4 84 8 Q99 10 128 28 Q162 31 167 38 L170 51 L157 54 H17 L10 49 V39Z" fill="url(#paint3)" stroke="#334044" stroke-width="1.7"/>
+ <path d="M22 22 L36 11 L70 10 L68 25 L38 25Z M75 10 Q96 10 121 28 L74 25Z" fill="#223033"/><path d="M52 10L66 9 54 24 41 23ZM90 13L99 16 91 26 80 25Z" fill="#fff" opacity=".14"/>
+ <path d="M47 33L134 31 M51 50L122 47 M74 28L75 50M41 27L50 50 M118 30L115 49" stroke="#697574" fill="none"/>
+ <path d="M13 28l17 2-7 6h-10Z" fill="#b73930"/><path d="M143 32l20 4 2 5-13-2Z" fill="white" stroke="#586567"/>
+ <path d="M47 53H126M156 49h12" stroke="#23302f" stroke-width="3"/>
+ <path d="M57 31h7m17 0h7m24-4h8" stroke="#394545" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="48" r="12" fill="#182122"/><circle cx="35" cy="48" r="7.5" fill="#bac4c3"/><circle cx="35" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/><circle cx="138" cy="48" r="12" fill="#182122"/><circle cx="138" cy="48" r="7.5" fill="#bac4c3"/><circle cx="138" cy="48" r="5" fill="none" stroke="#495453" stroke-width="4" stroke-dasharray="3 2.24"/></svg><span>Lexus CT 200h</span></label>
             <label class="choice"><input type="radio" name="vehicle" required value="Other Toyota/Lexus Hybrid"><span>Other Toyota or Lexus</span></label>
           </div>
           <p class="err" id="errVehicle" hidden>Choose your vehicle.</p>
@@ -598,7 +630,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
             <label class="choice"><input type="checkbox" name="symptom" value="Just need a diagnostic"><span>Just need a diagnostic</span></label>
           </div>
         </fieldset></details>
-        <a class="btn btn-lime btn-block quoteBtn" id="sendBtn" href="sms:+16574782947?&amp;body=Hi%20Go%20Fix%20Today%2C%20my%20hybrid%20battery%20needs%20help.%0AVehicle%3A%20%0ACity%3A%20">Text for availability<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-lime btn-block quoteBtn" id="sendBtn" href="sms:+16574782947?&amp;body=Hi%20Go%20Fix%20Today%2C%20my%20hybrid%20battery%20needs%20help.%0AVehicle%3A%20%0ACity%3A%20">Text for a quote<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="smsHint">Review your text before sending.</p>
         <p class="formStatus" id="formStatus" role="status" aria-live="polite"></p>
       </form>
 
@@ -1078,6 +1111,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   function setStatus(text) { statusEl.textContent = text; }
   function refresh() {
     readForm();
+    var count = state.symptoms.length;
+    form.querySelector('.symptoms summary span').textContent = count ? '(' + count + ' selected)' : '(optional)';
     sendBtn.setAttribute('href', smsHref(buildMessage(false)));
     if (attempted && validate(true).ok) setStatus('');
   }
