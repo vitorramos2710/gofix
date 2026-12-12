@@ -574,7 +574,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
 
         <div class="row2">
           <div class="field">
-            <label for="fYear">Vehicle year</label>
+            <label for="fYear">Year</label>
             <input class="input" id="fYear" name="year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required enterkeyhint="next" aria-describedby="errYear">
             <p class="err" id="errYear" hidden>Enter the 4-digit vehicle year.</p>
           </div>
@@ -726,14 +726,14 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
         <article class="priceCard">
           <h3 id="mobile-diagnostic">Mobile diagnostic</h3>
           <p class="priceFor">Start here</p>
-          <p class="priceBig">$150</p>
-          <p class="priceSub">Fully credited with repair or replacement</p>
+          <p class="priceBig"><span class="was"><span class="sr">Regular price </span>$150</span><span>$0</span></p>
+          <p class="priceSub">with approved repair or replacement</p>
           <ul>
             <li>Hybrid system code scan</li>
             <li>Module-level battery check</li>
             <li>Clear recommendation before any work</li>
           </ul>
-          <p class="priceFine">If you only need the diagnostic, the visit costs $150.</p>
+          <p class="priceFine">A diagnostic-only visit costs $150.</p>
         </article>
         <article class="priceCard">
           <h3 id="battery-repair">Hybrid battery repair</h3>

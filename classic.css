@@ -83,24 +83,24 @@ body:has(#panel[open]){overflow:hidden}
 #options .optionsGrid{display:block;max-width:800px}
 .optionsHead{margin:0 auto 26px;text-align:center}
 .optionsHead p{margin-top:9px}
-#leadForm{padding:clamp(18px,3vw,34px);margin:0;border-radius:16px}
-#leadForm legend,#leadForm .row2 label{font-size:18px;margin-bottom:10px;font-weight:650}
-#leadForm .choice{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px;margin:0;background:#f6f8f3;border:1.5px solid #859180;border-radius:9px;cursor:pointer;position:relative}
-#leadForm .choice input{appearance:auto;position:static;opacity:1;width:21px;height:21px;flex:none;accent-color:#365d14}
+#leadForm{padding:clamp(16px,2vw,24px);margin:0;border-radius:12px}
+#leadForm legend,#leadForm .row2 label{font-size:17px;margin-bottom:7px;font-weight:600}
+#leadForm .choice{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;margin:0;background:#f7f9f5;border:1px solid #899184;border-radius:9px;cursor:pointer;position:relative}
+#leadForm .choice input{appearance:auto;position:static;opacity:1;width:18px;height:18px;flex:none;accent-color:#365d14}
 #leadForm .choice span{display:block;border:0;padding:0;min-height:0;line-height:1.28;font-size:17px;font-weight:550;box-shadow:none;background:none;outline:0}
 #leadForm .choice:has(:checked){background:#ecf9c8;box-shadow:inset 0 0 0 1px #37580f;border-color:#37580f}
 #leadForm .choice:has(:focus-visible){outline:3px solid #456822;outline-offset:2px}
 #leadForm .choice:hover{border-color:#3a5712}
 #leadForm .chips,#leadForm .vehicleGrid{display:grid;gap:10px}
 #leadForm .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
-#leadForm .field{margin-bottom:20px}
-#leadForm .input{background:white;border:2px solid #737f70;min-height:56px;font-size:19px;border-radius:8px;scroll-margin:100px 0}
+#leadForm .field{margin-bottom:14px}
+#leadForm .input{background:white;border:2px solid #737f70;min-height:48px;padding-inline:10px;font-size:18px;border-radius:8px;scroll-margin:100px 0}
 #leadForm .input:focus{border-color:#2e5014;box-shadow:0 0 0 4px #d4e999}
 #leadForm .input[aria-invalid=true]{border-color:#9c2515}
 #leadForm .err,#formStatus{font-size:16px}
 #formStatus:empty,.cityPrompt:empty{display:none}
-.symptoms{border-block:1px solid #c6cec1;margin:0 0 20px}
-.symptoms summary{display:flex;align-items:center;cursor:pointer;gap:6px;font-size:17px;font-weight:600;min-height:56px;list-style:none}
+.symptoms{border-block:1px solid #c6cec1;margin:0 0 14px}
+.symptoms summary{display:flex;align-items:center;cursor:pointer;gap:6px;font-size:17px;font-weight:600;min-height:48px;list-style:none}
 .symptoms summary span{font-weight:400;color:#485443;font-size:16px}
 .symptoms summary::-webkit-details-marker{display:none}
 .symptoms summary:after{margin-left:auto;content:'+';font-size:26px;line-height:1}
@@ -117,18 +117,18 @@ body:has(#panel[open]){overflow:hidden}
  .heroCtas{display:grid;grid-template-columns:1fr;gap:12px}
  .heroCtas .btn{width:100%}
  #leadForm .vehicleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #leadForm .chips,#leadForm .row2{grid-template-columns:1fr;gap:8px}
- #leadForm .row2{gap:0}
- #leadForm .choice{gap:8px;padding:11px 9px}
+ #leadForm .chips{grid-template-columns:1fr;gap:8px}
+ #leadForm .row2{grid-template-columns:minmax(84px,1fr) minmax(0,2fr);gap:10px}
+ #leadForm .choice{gap:6px;padding:7px 8px}
  #leadForm .choice span{font-size:16px}
  #leadForm .vehicleGrid{gap:8px}
  #options .optionsHead{text-align:left;margin-bottom:18px}
- #leadForm{margin:0 -8px;padding:18px 14px}
+ #leadForm{margin:0 -8px;padding:14px 12px}
  .heroNote,.priceStrip dd.ps,.priceStrip dt{font-size:15px}
  .stickyBar .btn{font-size:16px;padding-inline:12px}
  .regionTabs{grid-template-columns:1fr 1fr}
 }
-@media(max-width:359px){#leadForm .vehicleGrid{grid-template-columns:1fr}.stickyBar{gap:5px;padding-inline:7px}.stickyBar .btn{padding-inline:8px}.symptoms summary,.symptoms summary span{font-size:15px}}
+@media(max-width:359px){.stickyBar{gap:5px;padding-inline:7px}.stickyBar .btn{padding-inline:8px}.symptoms summary,.symptoms summary span{font-size:15px}}
 @media(max-width:1140px){.headerActions .headerPhone{display:none}}
 @media(forced-colors:active){#leadForm .choice:has(:checked){border:3px solid Highlight}}
 /* Compact navigation and footer */
@@ -178,3 +178,10 @@ body:has(#panel[open]){overflow:hidden}
 }
 @media(max-width:370px){.closingCtas{grid-template-columns:1fr}.directory{grid-template-columns:1fr}.compactFoot .logo{font-size:19px}.compactFoot .footTel{font-size:15px}}
 @media(min-width:741px){#leadForm .vehicleGrid .choice:last-child{grid-column:span 2}}
+
+#pricing .priceBig .was{color:#626e60}
+#mobile-diagnostic ~ .priceFine{font-size:15px}
+@media(max-width:319px){
+ #leadForm .row2,#leadForm .vehicleGrid{grid-template-columns:1fr}
+ #leadForm .row2{gap:0}
+}
