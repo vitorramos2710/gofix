@@ -8,7 +8,7 @@ test('personalized initial response, fallback, encoding and cache isolation', as
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
  t.after(()=>server.close())
  for(const [city,region,country,query,want,source] of [
-  ['Anaheim','CA','US','?city=irvine','Anaheim','ip'],
+  ['Anaheim','CA','US','?city=irvine','Irvine','campaign'],
   ['Huntington%20Beach','CA','US','','Huntington Beach','ip'],
   ['Garden+Grove','CA','US','','Garden Grove','ip'],
   ['Los%20Angeles','CA','US','','Los Angeles','ip'],
@@ -72,17 +72,20 @@ test('localized hero uses a known service area and no browser permissions',()=>{
  }
  for(const [name,zips] of Object.entries(places)){
    assert.match(name,/^[A-Za-z ñ]+$/u)
-   check(encodeURIComponent(name),'',name,'ip')
-   for(const zip of zips) check('',zip,name)
+   check('', '', name, 'campaign', '?city='+encodeURIComponent(name))
+   for(const zip of zips) check('', '', name, 'campaign', '?zip='+zip)
  }
- check('Los%20Angeles','90291','Venice Beach')
- check('Venice','90291','Venice Beach','ip')
- for(let i=1;i<=5;i++)check('Los Angeles','9040'+i,'Santa Monica')
- check('Los Angeles','90292','Marina del Rey')
- check('Los Angeles','90094','Playa Vista')
- check('Los Angeles','90024','Westwood')
- check('Los Angeles','92801','Los Angeles','ip')
- check('Los Angeles','90001','Los Angeles','ip')
+ for(const zip of ['90045','90291','90094','90024','90401','90292','92801','90001']){
+   check('Los Angeles',zip,'Los Angeles','ip')
+ }
+ check('Westchester','90045','Los Angeles','ip')
+ check('Westchester','90291','Los Angeles','ip')
+ check('','90045','Los Angeles','ip_zip')
+ check('Westchester','90045','Venice Beach','campaign','?city=venice-beach')
+ check('Westchester','90045','Venice Beach','campaign','?zip=90291')
+ check('Westchester','90045','Los Angeles','ip','?city=%3Cscript%3E')
+ check('Santa Monica','90401','Santa Monica','ip')
+ check('','90401','Santa Monica','ip_zip')
  check('Santa Monica','90291','Santa Monica','ip')
  check('Los Angeles','90001','Venice Beach','campaign','?city=venice-beach')
  check('Los Angeles','','Santa Monica','campaign','?zip=90405')
