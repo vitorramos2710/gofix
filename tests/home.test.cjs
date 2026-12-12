@@ -56,3 +56,37 @@ test('root resolves through Vercel and all public assets exist',()=>{
   }
  }
 })
+
+test('localized hero uses a known service area and no browser permissions',()=>{
+ const both = require('../lib/service-places.json')
+ const places = {...both.losAngeles,...both.other}
+ const codes = Object.values(places).flat()
+ assert.equal(codes.length,new Set(codes).size)
+ function check(city,zip,want,via='ip_zip',query='',region='CA'){
+   let body
+   home({method:'GET',url:'/'+query,headers:{'x-vercel-ip-country':'US','x-vercel-ip-country-region':region,
+     'x-vercel-ip-city':city,'x-vercel-ip-postal-code':zip}},
+     {setHeader(){},end(s){body=s}})
+   assert.ok(body.includes('data-via="'+via+'" data-town="'+want+'">'+(want?want+', CA':'Southern California')+'</span>'),city+' '+zip+' '+want)
+   assert.ok(!body.includes('navigator.geolocation'))
+ }
+ for(const [name,zips] of Object.entries(places)){
+   assert.match(name,/^[A-Za-z ñ]+$/u)
+   check(encodeURIComponent(name),'',name,'ip')
+   for(const zip of zips) check('',zip,name)
+ }
+ check('Los%20Angeles','90291','Venice Beach')
+ check('Venice','90291','Venice Beach','ip')
+ for(let i=1;i<=5;i++)check('Los Angeles','9040'+i,'Santa Monica')
+ check('Los Angeles','90292','Marina del Rey')
+ check('Los Angeles','90094','Playa Vista')
+ check('Los Angeles','90024','Westwood')
+ check('Los Angeles','92801','Los Angeles','ip')
+ check('Los Angeles','90001','Los Angeles','ip')
+ check('Santa Monica','90291','Santa Monica','ip')
+ check('Los Angeles','90001','Venice Beach','campaign','?city=venice-beach')
+ check('Los Angeles','','Santa Monica','campaign','?zip=90405')
+ check('San Diego','90291','','default')
+ check('Los Angeles','90291','','default','','TX')
+ check('','90291<script>','','default')
+})
