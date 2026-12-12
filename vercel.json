@@ -2,9 +2,35 @@
   "redirects": [
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "www.gofixtoday.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gofixtoday.com"
+        }
+      ],
       "destination": "https://gofixtoday.com/:path",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/templates/home.html",
+      "destination": "/",
+      "permanent": false
     }
-  ]
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/home"
+    }
+  ],
+  "functions": {
+    "api/home.js": {
+      "includeFiles": "templates/home.html"
+    }
+  }
 }

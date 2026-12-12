@@ -1,0 +1,10 @@
+const burger=document.querySelector('#burger'),panel=document.querySelector('#panel');
+burger.onclick=()=>{panel.showModal();burger.setAttribute('aria-expanded','true')};
+panel.onclose=()=>{burger.setAttribute('aria-expanded','false');panel.querySelectorAll('details').forEach(d=>d.open=false)};
+document.querySelector('#closeNav').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target.closest('a')||e.clientX<panel.getBoundingClientRect().left)panel.close()};
+const boxes=document.querySelectorAll('.siteHeader details');
+document.addEventListener('click',e=>boxes.forEach(d=>{if(!d.contains(e.target))d.open=false}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')boxes.forEach(d=>d.open=false)});
+document.addEventListener('focusin',e=>boxes.forEach(d=>{if(!d.contains(e.target))d.open=false}));
+matchMedia('(min-width:1141px)').onchange=e=>{if(e.matches)panel.close()};
