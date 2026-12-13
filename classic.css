@@ -237,13 +237,3 @@ body:has(#panel[open]){overflow:hidden}
 .latestVisits .direction{margin-left:auto}
 .latestVisits small{font-size:15px;line-height:1.3}
 @media(max-width:960px){.latestVisits{grid-template-columns:1fr;gap:0}}
-
-#serviceAreaEdit summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:#d2dcce;font-size:16px}
-#serviceAreaEdit summary::-webkit-details-marker{display:none}
-#serviceAreaEdit summary:after{content:'+';margin-left:8px}
-#serviceAreaEdit[open] summary:after{content:'−'}
-#serviceAreaEdit:not([open])+.lede{margin-top:2px}
-#areaForm{max-width:390px}
-#areaForm div{display:flex;gap:8px;margin:6px 0}
-#areaEntry{background:white;color:#111713;font-size:18px;padding:8px 12px;border:1px solid #839281;border-radius:8px;min-width:0;width:100%}
-#areaError{color:#ffd5c9;font-size:16px}

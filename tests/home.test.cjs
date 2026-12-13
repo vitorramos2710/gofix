@@ -68,14 +68,14 @@ test('localized hero uses a known service area and no browser permissions',()=>{
      'x-vercel-ip-city':city,'x-vercel-ip-postal-code':zip}},
      {setHeader(){},end(s){body=s}})
    assert.ok(body.includes('data-via="'+via+'" data-town="'+want+'">'+(want?want+', CA':'Southern California')+'</span>'),city+' '+zip+' '+want)
-   assert.ok(!body.includes('navigator.geolocation'))
+   assert.doesNotMatch(body,/navigator.geolocation|serviceAreaEdit|areaEntry|Change service area|Set service area/)
  }
  for(const [name,zips] of Object.entries(places)){
    assert.match(name,/^[A-Za-z ñ]+$/u)
    check('', '', name, 'campaign', '?city='+encodeURIComponent(name))
    for(const zip of zips) check('', '', name, 'campaign', '?zip='+zip)
  }
- for(const zip of ['90045','90291','90094','90024','90401','90292','92801','90001']){
+ for(const zip of ['90045','90291','90094','90024','90292','90001']){
    check('Los Angeles',zip,'','default')
  }
  check('US','90045','','default')
@@ -87,6 +87,13 @@ test('localized hero uses a known service area and no browser permissions',()=>{
  check('Westchester','90045','Venice Beach','campaign','?city=venice-beach')
  check('Westchester','90045','Venice Beach','campaign','?zip=90291')
  check('Westchester','90045','','default','?city=%3Cscript%3E')
+ check('Los Angeles','90401','Santa Monica','ip_zip')
+ check('Los Angeles','92801','Anaheim','ip_zip')
+ check('US','92802-1234','Anaheim','ip_zip')
+ check('Anaheim%20Hills','92808','Anaheim','ip')
+ check('Anaheim','99999','Anaheim','ip')
+ check('Anaheim','92802x','Anaheim','ip')
+ check('','92802x','','default')
  check('Anaheim','','Anaheim','ip')
  for(const code of places.Anaheim){
    check('Anaheim',code,'Anaheim','ip')
