@@ -151,3 +151,14 @@ test('network coordinates only fill gaps inside service cities',()=>{
  assert.equal(estimate('','','0','0').town,'')
  assert.equal(estimate('','90401').town,'Santa Monica')
 })
+
+test('all nine jobs are visible in county lists without expanding a menu',()=>{
+ const work=fs.readFileSync('templates/home.html','utf8').split('id="work"')[1].split('</section>')[0]
+ assert.doesNotMatch(work,/<details| hidden/)
+ const groups=work.split('<h3>').slice(1)
+ assert.equal(groups.length,2)
+ assert.match(groups[0],/^Orange County/)
+ assert.match(groups[1],/^Los Angeles County/)
+ assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,5])
+ assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,9)
+})
