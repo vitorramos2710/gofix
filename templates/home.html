@@ -1008,7 +1008,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
     record('event', name, data);
     if (TEST_MODE || typeof window.gtag !== 'function') return;
     var place = document.getElementById('place');
-    data = Object.assign({service_city:place.dataset.town || 'regional', city_source:place.dataset.via}, data);
+    data = Object.assign({service_city:place.dataset.via === 'campaign' ? place.dataset.town : 'regional', city_source:place.dataset.via}, data);
     try { window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, data)); } catch (e) {}
   }
 
@@ -1245,5 +1245,6 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   startWhenVisible();
 })();
 </script>
+<!--service-lookup-->
 <script src="/local.js"></script></body>
 </html>

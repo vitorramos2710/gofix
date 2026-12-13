@@ -9,9 +9,9 @@ test('personalized initial response, fallback, encoding and cache isolation', as
  t.after(()=>server.close())
  for(const [city,region,country,query,want,source] of [
   ['Anaheim','CA','US','?city=irvine','Irvine','campaign'],
-  ['Huntington%20Beach','CA','US','','Huntington Beach','ip'],
-  ['Garden+Grove','CA','US','','Garden Grove','ip'],
-  ['Los%20Angeles','CA','US','','Los Angeles','ip'],
+  ['Huntington%20Beach','CA','US','','','default'],
+  ['Garden+Grove','CA','US','','','default'],
+  ['Los%20Angeles','CA','US','','','default'],
   ['Orange','TX','US','','','default'],
   ['Orange','CA','CA','','','default'],
   ['San Diego','CA','US','','','default'],
@@ -62,7 +62,7 @@ test('localized hero uses a known service area and no browser permissions',()=>{
  const places = {...both.losAngeles,...both.other}
  const codes = Object.values(places).flat()
  assert.equal(codes.length,new Set(codes).size)
- function check(city,zip,want,via='ip_zip',query='',region='CA'){
+ function check(city,zip,want,via='default',query='',region='CA'){
    let body
    home({method:'GET',url:'/'+query,headers:{'x-vercel-ip-country':'US','x-vercel-ip-country-region':region,
      'x-vercel-ip-city':city,'x-vercel-ip-postal-code':zip}},
@@ -76,17 +76,20 @@ test('localized hero uses a known service area and no browser permissions',()=>{
    for(const zip of zips) check('', '', name, 'campaign', '?zip='+zip)
  }
  for(const zip of ['90045','90291','90094','90024','90401','90292','92801','90001']){
-   check('Los Angeles',zip,'Los Angeles','ip')
+   check('Los Angeles',zip,'','default')
  }
- check('Westchester','90045','Los Angeles','ip')
- check('Westchester','90291','Los Angeles','ip')
- check('','90045','Los Angeles','ip_zip')
+ check('US','90045','','default')
+ check('Los Angeles','90045','','default','?city=US')
+ check('Los Angeles','90045','Anaheim','campaign','?city=anaheim')
+ check('Westchester','90045','','default')
+ check('Westchester','90291','','default')
+ check('','90045','','default')
  check('Westchester','90045','Venice Beach','campaign','?city=venice-beach')
  check('Westchester','90045','Venice Beach','campaign','?zip=90291')
- check('Westchester','90045','Los Angeles','ip','?city=%3Cscript%3E')
- check('Santa Monica','90401','Santa Monica','ip')
- check('','90401','Santa Monica','ip_zip')
- check('Santa Monica','90291','Santa Monica','ip')
+ check('Westchester','90045','','default','?city=%3Cscript%3E')
+ check('Santa Monica','90401','','default')
+ check('','90401','','default')
+ check('Santa Monica','90291','','default')
  check('Los Angeles','90001','Venice Beach','campaign','?city=venice-beach')
  check('Los Angeles','','Santa Monica','campaign','?zip=90405')
  check('San Diego','90291','','default')
