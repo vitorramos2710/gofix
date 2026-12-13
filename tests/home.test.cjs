@@ -9,8 +9,8 @@ test('personalized initial response, fallback, encoding and cache isolation', as
  t.after(()=>server.close())
  for(const [city,region,country,query,want,source] of [
   ['Anaheim','CA','US','?city=irvine','Irvine','campaign'],
-  ['Huntington%20Beach','CA','US','','','default'],
-  ['Garden+Grove','CA','US','','','default'],
+  ['Huntington%20Beach','CA','US','','Huntington Beach','ip'],
+  ['Garden+Grove','CA','US','','Garden Grove','ip'],
   ['Los%20Angeles','CA','US','','','default'],
   ['Orange','TX','US','','','default'],
   ['Orange','CA','CA','','','default'],
@@ -87,8 +87,15 @@ test('localized hero uses a known service area and no browser permissions',()=>{
  check('Westchester','90045','Venice Beach','campaign','?city=venice-beach')
  check('Westchester','90045','Venice Beach','campaign','?zip=90291')
  check('Westchester','90045','','default','?city=%3Cscript%3E')
- check('Santa Monica','90401','','default')
- check('','90401','','default')
+ check('Anaheim','','Anaheim','ip')
+ for(const code of places.Anaheim){
+   check('Anaheim',code,'Anaheim','ip')
+   check('',code,'Anaheim','ip_zip')
+ }
+ check('Anaheim','90045','','default')
+ check('Anaheim','92802','Long Beach','campaign','?city=long-beach')
+ check('Santa Monica','90401','Santa Monica','ip')
+ check('','90401','Santa Monica','ip_zip')
  check('Santa Monica','90291','','default')
  check('Los Angeles','90001','Venice Beach','campaign','?city=venice-beach')
  check('Los Angeles','','Santa Monica','campaign','?zip=90405')
@@ -101,7 +108,7 @@ test('new Prius jobs keep the requested order, photos and case-specific warranti
  const landing=fs.readFileSync('templates/home.html','utf8')
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  let prev=-1
- for(const [slug,service,years] of [['stanton','replacement',0],['anaheim','replacement',3],['long-beach','repair',1]]){
+ for(const [slug,service,years] of [['stanton','replacement',0],['anaheim','replacement',3],['long-beach','repair',0]]){
   const path='jobs/'+slug+'-prius-hybrid-battery-'+service+'.html'
   const pos=landing.indexOf('href="/'+path+'"')
   assert.ok(pos>prev)
@@ -113,6 +120,11 @@ test('new Prius jobs keep the requested order, photos and case-specific warranti
   assert.ok(sitemap.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'))
   assert.ok(fs.existsSync(slug+'-prius.webp')&&html.includes('src="/'+slug+'-prius.webp"'))
   assert.equal(html.match(/([0-9]+)-year warranty/)?.[1]||'0',String(years))
+  if(service==='repair'){
+    assert.match(html,/3-month warranty/)
+    assert.match(data.description,/3-month repair warranty/)
+    assert.doesNotMatch(html,/1-year/)
+  }
   assert.doesNotMatch(html,/Garden Grove|2015 Toyota Prius/)
  }
 })

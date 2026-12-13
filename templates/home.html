@@ -69,7 +69,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Hybrid battery repair",
-          "description": "From $450 plus cells. Total confirmed after the diagnostic."
+          "description": "From $450 plus cells with a 3-month warranty. Total confirmed after the diagnostic."
         }
       },
       {
@@ -77,7 +77,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Hybrid battery replacement",
-          "description": "$1,300 including installation, with a one-year warranty on full replacement."
+          "description": "$1,300 including installation, with a 1-year warranty. A 3-year option is quoted separately."
         },
         "price": "1300.00",
         "priceCurrency": "USD"
@@ -534,6 +534,14 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
       <div class="heroCopy">
         <p class="kicker">For Prius, Toyota and Lexus hybrids</p>
         <h1 id="heroTitle">Mobile hybrid battery replacement in <span class="heroReach" id="place" data-via="default" data-town="">Southern California</span></h1>
+        <details id="serviceAreaEdit" hidden>
+          <summary>Change service area</summary>
+          <form id="areaForm" novalidate>
+            <label for="areaEntry">Service city or ZIP code</label>
+            <div><input id="areaEntry" type="text" maxlength="60" autocomplete="off" aria-describedby="areaError"><button type="submit" class="btn btn-lime">Apply</button></div>
+            <p id="areaError" role="alert"></p>
+          </form>
+        </details>
         <p class="lede">We come to you in Orange, LA and Ventura counties. We test your battery on site. You approve the work before we start.</p>
         <div class="heroCtas">
           <a class="btn btn-lime" href="#options">Get a quote</a>
@@ -543,8 +551,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
       <div class="heroPrices">
         <dl class="priceStrip">
           <div><dt>Diagnostic</dt><dd><strong>Free</strong></dd><dd class="ps">with service · $150 otherwise</dd></div>
-          <div><dt>Repair</dt><dd><strong>from $450</strong> + cells</dd><dd class="ps">total confirmed before work</dd></div>
-          <div><dt>Replacement</dt><dd><strong>$1,300</strong></dd><dd class="ps">installed · 1-year warranty</dd></div>
+          <div><dt>Repair</dt><dd><strong>from $450</strong> + cells</dd><dd class="ps">3-month warranty</dd></div>
+          <div><dt>Replacement</dt><dd><strong>$1,300</strong></dd><dd class="ps">installed · 1 year included<br>3-year option available</dd></div>
         </dl>
         <p class="heroNote">Same-day visits when the schedule allows. Text line open 24 hours.</p>
       </div>
@@ -774,6 +782,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
           <p class="priceBig"><span class="from">from</span>$450<span class="plus">+ cells</span></p>
           <p class="priceSub">Cells priced by how many your pack needs</p>
           <ul>
+            <li>3-month repair warranty</li>
             <li>Weak modules replaced with tested cells</li>
             <li>Battery cleaning and inspection</li>
             <li>Hybrid system verified before we leave</li>
@@ -788,9 +797,10 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
           <ul>
             <li>Mobile installation</li>
             <li>Hybrid system verification</li>
-            <li>1-year warranty on full replacement</li>
+            <li>1-year warranty included</li>
+            <li>3-year option quoted separately</li>
           </ul>
-          <p class="priceFine">We confirm compatibility with your vehicle before scheduling.</p>
+          <p class="priceFine">We confirm vehicle compatibility before scheduling.</p>
         </article>
       </div>
 
@@ -891,7 +901,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
         <details><summary>How is a repair priced?</summary><p>Repair starts at $450 plus the cells your pack needs. The diagnostic shows how many cells are weak, and we confirm the total with you before starting.</p></details>
         <details><summary>How fast can you come?</summary><p>Same-day or next-day visits are often possible in LA, Orange County and the South Bay, depending on the schedule and your location.</p></details>
         <details><summary>Which areas do you cover?</summary><p>We regularly work across Los Angeles County, Orange County, the South Bay and parts of Ventura County. Availability depends on your city and our schedule, so text your city to confirm.</p></details>
-        <details><summary>Do you offer a warranty?</summary><p>Full replacements include a 1-year warranty. Repair warranty depends on the condition of the rest of the pack and the diagnostic result, and we confirm it before any work.</p></details>
+        <details><summary>Do you offer a warranty?</summary><p>Repairs include a 3-month warranty. Full replacements come with a 1-year or 3-year battery warranty, depending on the option you choose. We confirm the price and coverage before work begins.</p></details>
         <details><summary>Do you only work on Prius?</summary><p>Prius is our main focus, but we also support select Toyota and Lexus hybrid models. Text your year and model to confirm.</p></details>
         <details><summary>Can you come to my driveway, apartment or workplace?</summary><p>Yes. We are mobile and can usually service the vehicle at your home, apartment, workplace or another safe parking spot.</p></details>
         <details><summary>Is it the hybrid battery or the 12V battery?</summary><p>Text us the warning light, code or symptom. We help separate hybrid battery, 12V battery and other issues before scheduling a visit.</p></details>

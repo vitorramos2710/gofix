@@ -18,6 +18,8 @@ if (place && lookup) {
  const areas=JSON.parse(lookup.textContent)
  const baseTown=place.dataset.town, baseSource=place.dataset.via
  const storageKey='gofix.serviceArea.v1'
+ const edit=$('serviceAreaEdit'), entry=$('areaEntry'), label=edit.querySelector('summary')
+ edit.hidden=false
  function match(value) {
    const key=String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
      .toLowerCase().replace(/[+\s-]+/g,' ').trim()
@@ -26,6 +28,7 @@ if (place && lookup) {
  function show(town) {
    place.dataset.town=town || baseTown
    place.dataset.via=town ? 'selected' : baseSource
+   label.textContent=place.dataset.town ? 'Change service area' : 'Set service area'
    place.textContent=place.dataset.town ? place.dataset.town+', CA' : 'Southern California'
  }
  function updateArea(){
@@ -39,8 +42,23 @@ if (place && lookup) {
  function restoreArea(){
    let saved=''
    try { saved=match(sessionStorage.getItem(storageKey)) } catch {}
-   show(match(field.value) || (baseTown ? '' : saved))
+   show(match(field.value) || (baseSource==='campaign' ? '' : saved))
  }
+ edit.addEventListener('toggle',()=>{
+   if(edit.open){entry.value=field.value; $('areaError').textContent='';entry.focus()}
+ })
+ $('areaForm').addEventListener('submit',e=>{
+   e.preventDefault()
+   if(!match(entry.value)){
+     $('areaError').textContent='Try a local city or a 5-digit ZIP code.'
+     entry.focus()
+     return
+   }
+   field.value=entry.value.trim()
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+   edit.open=false
+   label.focus({preventScroll:true})
+ })
  field.addEventListener('input',updateArea)
  field.addEventListener('change',updateArea)
  window.addEventListener('pageshow',restoreArea)
