@@ -231,9 +231,31 @@ body:has(#panel[open]){overflow:hidden}
 }
 @media(forced-colors:active){#leadForm .vehicleGrid input{appearance:auto;opacity:1!important}}
 
-.latestVisits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 32px;padding:0;list-style:none}
-.latestVisits .localCase{height:100%;gap:12px}
-.latestVisits img{object-position:center 74%}
-.latestVisits .direction{margin-left:auto}
-.latestVisits small{font-size:15px;line-height:1.3}
-@media(max-width:960px){.latestVisits{grid-template-columns:1fr;gap:0}}
+.latestVisits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
+#work .localCase{gap:14px;line-height:1.35}
+#work .localCase small{margin-top:4px;font-size:16px;color:#475447}
+#work .localCase strong{font-size:20px;letter-spacing:-.025em}
+#work .direction{font-size:24px;line-height:1;margin-left:auto}
+#work .localCase:focus-visible,#work summary:focus-visible{outline:3px solid #547521;outline-offset:4px}
+.latestVisits .localCase{height:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;padding:0 0 16px;border:0;align-items:center}
+.latestVisits img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:1.55;object-position:center 73%;border-radius:12px}
+.latestVisits .direction{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lima);color:#141914}
+.moreVisits{margin-top:14px;border-top:1px solid #bec8bb}
+.moreVisits summary{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-size:17px;font-weight:600;min-height:60px;list-style:none}
+.moreVisits summary::-webkit-details-marker{display:none}
+.moreVisits summary:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:9px;height:9px;transform:translateY(-2px) rotate(45deg)}
+.moreVisits[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.moreVisits:not([open]) summary span:last-child,.moreVisits[open] summary span:first-child{display:none}
+.moreVisits .countyGrid{margin-top:16px;gap:32px}
+@media(max-width:960px){
+ .latestVisits{grid-template-columns:1fr;gap:0}
+ #work .sectionHead{margin-bottom:16px}
+ .latestVisits .localCase{display:flex;padding:16px 0;border-top:1px solid #c5cfc1}
+ .latestVisits img{width:clamp(80px,24vw,126px);height:100px;flex:none;object-position:center 68%}
+ .latestVisits .direction{width:34px;height:34px;flex:none}
+ .moreVisits{margin-top:0}
+ #work .localCase{gap:12px}
+ #work .localCase small{line-height:1.35}
+}
+@media(max-width:360px){#work .localCase{gap:8px}#work .localCase small{font-size:15px}#work .localCase img{width:70px}}
+#workTitle{text-wrap:balance}

@@ -135,3 +135,19 @@ test('new Prius jobs keep the requested order, photos and case-specific warranti
   assert.doesNotMatch(html,/Garden Grove|2015 Toyota Prius/)
  }
 })
+
+test('network coordinates only fill gaps inside service cities',()=>{
+ const {resolvePlace}=require('../lib/location')
+ const estimate=(city='',zip='',lat='33.8366',lon='-117.9143',region='CA')=>
+   resolvePlace(new URLSearchParams(),{'x-vercel-ip-country':'US','x-vercel-ip-country-region':region,
+     'x-vercel-ip-city':city,'x-vercel-ip-postal-code':zip,'x-vercel-ip-latitude':lat,'x-vercel-ip-longitude':lon})
+ for (const name of ['Los Angeles','US','','Southern California']) {
+   assert.deepEqual(estimate(name),{town:'Anaheim',via:'ip_grid'})
+ }
+ assert.equal(estimate('Anaheim','90045').town,'')
+ assert.equal(estimate('Los Angeles','90045').town,'')
+ assert.equal(estimate('','','bogus').town,'')
+ assert.equal(estimate('','','33.8366','-117.9143','TX').town,'')
+ assert.equal(estimate('','','0','0').town,'')
+ assert.equal(estimate('','90401').town,'Santa Monica')
+})
