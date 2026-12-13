@@ -36,7 +36,7 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,15)
+ assert.equal(paths.length,18)
  const page=p=>p==='/'?'templates/home.html':p.slice(1)+(p.endsWith('/')?'index.html':'')
  const read=p=>fs.readFileSync(page(p),'utf8')
  for(const path of paths){
@@ -95,4 +95,24 @@ test('localized hero uses a known service area and no browser permissions',()=>{
  check('San Diego','90291','','default')
  check('Los Angeles','90291','','default','','TX')
  check('','90291<script>','','default')
+})
+
+test('new Prius jobs keep the requested order, photos and case-specific warranties',()=>{
+ const landing=fs.readFileSync('templates/home.html','utf8')
+ const sitemap=fs.readFileSync('sitemap.xml','utf8')
+ let prev=-1
+ for(const [slug,service,years] of [['stanton','replacement',0],['anaheim','replacement',3],['long-beach','repair',1]]){
+  const path='jobs/'+slug+'-prius-hybrid-battery-'+service+'.html'
+  const pos=landing.indexOf('href="/'+path+'"')
+  assert.ok(pos>prev)
+  prev=pos
+  const html=fs.readFileSync(path,'utf8'),url='https://gofixtoday.com/'+path
+  const data=JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])
+  assert.equal(data.url,url)
+  assert.equal(data.image,'https://gofixtoday.com/'+slug+'-prius.webp')
+  assert.ok(sitemap.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'))
+  assert.ok(fs.existsSync(slug+'-prius.webp')&&html.includes('src="/'+slug+'-prius.webp"'))
+  assert.equal(html.match(/([0-9]+)-year warranty/)?.[1]||'0',String(years))
+  assert.doesNotMatch(html,/Garden Grove|2015 Toyota Prius/)
+ }
 })

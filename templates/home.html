@@ -810,6 +810,20 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
       <div class="sectionHead">
         <h2 id="workTitle">Recent hybrid battery jobs</h2><p>Explore mobile service in <a href="/garden-grove/">Garden Grove</a> or <a href="/huntington-beach/">Huntington Beach</a>.</p>
       </div>
+      <ul class="latestVisits">
+<li><a class="localCase" href="/jobs/stanton-prius-hybrid-battery-replacement.html">
+<img class="stanton" src="/stanton-prius.webp" width="84" height="76" loading="lazy" alt="">
+<span><strong>Stanton</strong><small>Prius battery replacement</small></span>
+<span class="direction" aria-hidden="true">↗</span></a></li>
+<li><a class="localCase" href="/jobs/anaheim-prius-hybrid-battery-replacement.html">
+<img class="anaheim" src="/anaheim-prius.webp" width="84" height="76" loading="lazy" alt="">
+<span><strong>Anaheim</strong><small>Prius battery replacement</small></span>
+<span class="direction" aria-hidden="true">↗</span></a></li>
+<li><a class="localCase" href="/jobs/long-beach-prius-hybrid-battery-repair.html">
+<img class="long-beach" src="/long-beach-prius.webp" width="84" height="76" loading="lazy" alt="">
+<span><strong>Long Beach</strong><small>Prius battery repair</small></span>
+<span class="direction" aria-hidden="true">↗</span></a></li>
+</ul>
       <div class="countyGrid">
         <div class="county"><h3>Los Angeles County</h3><ul>
           <li><a class="localCase" href="https://gofixtoday.com/jobs/culver-city-prius-c-hybrid-battery-replacement.html">
@@ -1149,7 +1163,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   });
 
   /* ---------- service area map ---------- */
-  var CITY_DATA = window.coverage = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Lancaster", "Sylmar"]}, "sb": {"name": "South Bay", "cities": ["Torrance"]}, "oc": {"name": "Orange County", "cities": ["Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine", "Lancaster", "Sylmar"]};
+  var CITY_DATA = window.coverage = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Lancaster", "Sylmar"]}, "sb": {"name": "South Bay", "cities": ["Torrance"]}, "oc": {"name": "Orange County", "cities": ["Stanton", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Stanton", "Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine", "Lancaster", "Sylmar"]};
   var mapSvg = document.getElementById('areaMap');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.regionTab'));
   var chipsEl = document.getElementById('cityChips');

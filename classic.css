@@ -230,3 +230,10 @@ body:has(#panel[open]){overflow:hidden}
  #leadForm .vehicleGrid .choice span{font-size:15px}
 }
 @media(forced-colors:active){#leadForm .vehicleGrid input{appearance:auto;opacity:1!important}}
+
+.latestVisits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 32px;padding:0;list-style:none}
+.latestVisits .localCase{height:100%;gap:12px}
+.latestVisits img{object-position:center 74%}
+.latestVisits .direction{margin-left:auto}
+.latestVisits small{font-size:15px;line-height:1.3}
+@media(max-width:960px){.latestVisits{grid-template-columns:1fr;gap:0}}

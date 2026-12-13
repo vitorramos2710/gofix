@@ -1,0 +1,17 @@
+.case .visitMore{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;text-underline-offset:4px;font-weight:600;color:#425d17}
+.case .actions{margin-top:14px}
+.visitPhoto{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 65%}
+.visitPhoto.stanton{filter:brightness(1.035) contrast(.96);object-position:center 57%}
+.visitPhoto.anaheim{filter:brightness(1.025) contrast(.98)}
+.visitPhoto.long-beach{filter:brightness(1.055) contrast(.96)}
+@media(max-width:760px){
+ .case .caseGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ .case article{display:contents}
+ .case h1,.case h2,.case .actions,.case .visitMore{margin:0}
+ .case figure{grid-row:3;width:100%}
+ .visitPhoto{aspect-ratio:1.12;object-position:center 76%}
+ .visitPhoto.stanton{object-position:center 64%}
+ .case h1{font-size:clamp(30px,8.6vw,42px);letter-spacing:-.035em}
+ .case h2{margin-top:8px}
+ .case .actions a{flex:auto}
+}
