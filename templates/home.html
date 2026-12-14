@@ -490,7 +490,24 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17973103075';
   document.head.appendChild(tag);
 }
-</script></head>
+</script>\n<script id="gofix-measurement">
+(function () {
+  const project = 'zsr5hp0d5y';
+  const analytics = '';
+  if (location.hostname !== 'gofixtoday.com' || navigator.globalPrivacyControl ||
+      new URLSearchParams(location.search).get('gofix_debug') === '1') return;
+  if (/^G-[A-Z0-9]+$/.test(analytics) && typeof window.gtag === 'function') {
+    window.gtag('config', analytics, {allow_google_signals:false, allow_ad_personalization_signals:false});
+  }
+  if (!/^[a-z0-9]+$/i.test(project) || window.clarity ||
+      document.querySelector('script[src*="clarity.ms/tag/"]')) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.clarity.ms/tag/' + project;
+  document.head.appendChild(tag);
+})();
+</script>\n</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -533,7 +550,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
     <div class="shell heroGrid">
       <div class="heroCopy">
         <p class="kicker">For Prius, Toyota and Lexus hybrids</p>
-        <h1 id="heroTitle">Mobile hybrid battery replacement in <span class="heroReach" id="place" data-via="default" data-town="">Southern California</span></h1>
+        <h1 id="heroTitle">Mobile hybrid battery replacement in <span class="heroReach" id="place" data-clarity-mask="true" data-via="default" data-town="">Southern California</span></h1>
         <p class="lede">We come to you in Orange, LA and Ventura counties. We test your battery on site. You approve the work before we start.</p>
         <div class="heroCtas">
           <a class="btn btn-lime" href="#options">Get a quote</a>
@@ -559,7 +576,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
         <h2 id="optionsTitle">Get a quote</h2>
         <p>Select your hybrid</p>
       </div>
-      <form class="leadForm" id="leadForm" novalidate aria-labelledby="optionsTitle">
+      <form class="leadForm" id="leadForm" data-clarity-mask="true" novalidate aria-labelledby="optionsTitle">
         <fieldset class="field" id="fsVehicle" aria-describedby="errVehicle">
           <legend class="sr">Choose your vehicle</legend>
           <div class="vehicleGrid">
@@ -991,7 +1008,12 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   function track(name, data) {
     data = data || {};
     record('event', name, data);
-    if (TEST_MODE || typeof window.gtag !== 'function') return;
+    if (TEST_MODE || location.hostname !== 'gofixtoday.com') return;
+    if (!navigator.globalPrivacyControl && typeof window.clarity === 'function' &&
+        ['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error'].includes(name)) {
+      try { window.clarity('event', name); } catch (_) {}
+    }
+    if (name === 'quiz_error' || typeof window.gtag !== 'function') return;
     var place = document.getElementById('place');
     data = Object.assign({service_city:place.dataset.via === 'campaign' ? place.dataset.town : 'regional', city_source:place.dataset.via}, data);
     try { window.gtag('event', name, Object.assign({ transport_type: 'beacon' }, data)); } catch (e) {}
@@ -1098,7 +1120,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
     readForm();
     var count = state.symptoms.length;
     form.querySelector('.symptoms summary span').textContent = count ? '(' + count + ' selected)' : '(optional)';
-    sendBtn.setAttribute('href', smsHref(buildMessage(false)));
+    // Build the personalized SMS only on submit, outside the recorded DOM.
     if (attempted && validate(true).ok) setStatus('');
   }
   function markStarted() {
@@ -1116,7 +1138,7 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
     attempted = true;
     var r = validate(true);
     if (!r.ok) {
-      setStatus('Add the missing details to prepare your text.');
+      track('quiz_error');\n      setStatus('Add the missing details to prepare your text.');
       focusFirstInvalid(r);
       return;
     }
