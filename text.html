@@ -62,13 +62,14 @@
 <main class="case" id="main"><div class="shell legal">
 <h1>Text updates from GoFix Today</h1>
 <p>GoFix Today is a mobile hybrid battery service in Orange County and Los Angeles County. We diagnose, repair and replace hybrid batteries, and we come to you.</p>
-<p>Get texts about your own service request: a reply if we miss your call, appointment confirmations, updates on your visit, and one follow-up when the work is done. Nothing else.</p>
+<p>Get texts about your own service request: a reply if we miss your call, appointment confirmations, updates on your visit, and one follow-up when the work is done. If you also check the offers box, you will get occasional offers and seasonal specials too.</p>
 <div class="note ok" id="txtOk"><p><strong>You're signed up.</strong> GoFix Today will text you about your request. Reply STOP any time to stop.</p></div>
-<div class="note" id="txtErr"><p>Please enter a valid mobile number. To get texts, check the box. Texts are optional; you can always call or text us instead.</p></div>
+<div class="note" id="txtErr"><p>Please enter a valid mobile number. To get texts, check the first box. Texts are optional; you can always call or text us instead.</p></div>
 <form class="optin" id="txtForm" method="post" action="https://happymouths.ai/api/optin/gofix-today">
 <label class="f" for="tName">Your name</label><input class="input" id="tName" name="name" type="text" autocomplete="name" required>
 <label class="f" for="tPhone">Mobile number</label><input class="input" id="tPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
 <label class="consent" for="tConsent"><input id="tConsent" name="consent" type="checkbox"><span>I agree to receive text messages from GoFix Today about my service request, including appointment scheduling, updates, and follow-up after a completed job. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for help. Consent is not a condition of purchase. GoFix Today does not share your mobile number with third parties for marketing.</span></label>
+<label class="consent" for="tOffers"><input id="tOffers" name="offers" type="checkbox"><span>Optional: I also agree to receive occasional offers and seasonal specials by text from GoFix Today. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for help. Consent is not a condition of purchase.</span></label>
 <button class="btn btn-lime" type="submit">Sign up for texts</button>
 <p class="small">See our <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. Prefer to talk? Call <a href="tel:+16574782947">(657) 478-2947</a>.</p>
 </form>
