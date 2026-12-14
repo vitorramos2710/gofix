@@ -490,7 +490,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17973103075';
   document.head.appendChild(tag);
 }
-</script>\n<script id="gofix-measurement">
+</script>
+<script id="gofix-measurement">
 (function () {
   const project = 'zsr5hp0d5y';
   const analytics = '';
@@ -507,7 +508,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
   tag.src = 'https://www.clarity.ms/tag/' + project;
   document.head.appendChild(tag);
 })();
-</script>\n</head>
+</script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -1138,7 +1140,8 @@ if (location.hostname === 'gofixtoday.com' && new URLSearchParams(location.searc
     attempted = true;
     var r = validate(true);
     if (!r.ok) {
-      track('quiz_error');\n      setStatus('Add the missing details to prepare your text.');
+      track('quiz_error');
+      setStatus('Add the missing details to prepare your text.');
       focusFirstInvalid(r);
       return;
     }
