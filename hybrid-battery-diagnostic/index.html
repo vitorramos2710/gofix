@@ -401,7 +401,25 @@ button,input{font:inherit;color:inherit}
   .stickyBar .btn{min-height:50px;padding:0 16px}
 }
 </style>
-<link rel="stylesheet" href="/battery/pack.css"><link rel="stylesheet" href="/classic.css"><script defer src="/menu.js"></script></head>
+<link rel="stylesheet" href="/battery/pack.css"><link rel="stylesheet" href="/classic.css"><script defer src="/menu.js"></script><script defer src="/entry.js"></script><script id="gofix-measurement">
+(function () {
+  const project = 'zsr5hp0d5y';
+  const analytics = '';
+  if (!navigator.globalPrivacyControl && location.hostname !== 'gofixtoday.com' || navigator.globalPrivacyControl ||
+      new URLSearchParams(location.search).get('gofix_debug') === '1') return;
+  if (/^G-[A-Z0-9]+$/.test(analytics) && typeof window.gtag === 'function') {
+    window.gtag('config', analytics, {allow_google_signals:false, allow_ad_personalization_signals:false});
+  }
+  if (!/^[a-z0-9]+$/i.test(project) || window.clarity ||
+      document.querySelector('script[src*="clarity.ms/tag/"]')) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.clarity.ms/tag/' + project;
+  document.head.appendChild(tag);
+})();
+</script>
+<script defer src="/contact-events.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -440,7 +458,7 @@ button,input{font:inherit;color:inherit}
 <dialog id="panel" aria-label="Navigation"><div class="bar"><strong>Menu</strong><button id="closeNav" aria-label="Close menu">×</button></div>
 <nav aria-label="Mobile"><a href="/">Home</a><details><summary>Services</summary><div><a href="/hybrid-battery-diagnostic/">Mobile diagnostic</a><a href="/hybrid-battery-repair/">Hybrid battery repair</a><a href="/hybrid-battery-replacement/">Full replacement</a></div></details><a href="/#pricing">Prices</a><a href="/#work">Recent jobs</a><a href="/#areas">Areas</a><a href="/#process">How it works</a><a href="/#faq">FAQ</a><a href="/#options">Contact us</a></nav>
 <div class="actions"><a class="btn btn-lime" href="/#options">Get a quote</a><a class="btn btn-ghost-dark" href="sms:+16574782947?&amp;body=Hi%20GoFix%2C%20my%20vehicle%20and%20city%20are%20">Text us directly</a></div></dialog></header><main id="main" class="detail"><section class="hero dark"><div class="shell heroGrid"><div><p class="kicker"><a href="/">Home</a> / Mobile diagnostic</p><h1>Hybrid battery diagnostic</h1><p class="lede">Start with a $150 visit at your location. We credit the full fee if you approve repair or replacement.</p><div class="heroCtas"><a class="btn btn-lime" href="/#options">Get a quote</a><a class="btn btn-ghost-dark" href="tel:+16574782947">Call (657) 478-2947</a></div></div><img src="/garden-grove.jpg" alt="Prius battery in Garden Grove"></div></section>
-<section class="shell section story"><div><h2>What does the visit cover?</h2><p>We scan the hybrid system, check the battery modules and explain the results. A warning light alone doesn’t tell you which parts to replace.</p><a href="/#pricing">See service pricing →</a></div><div><h2>What should I send?</h2><p>Your year, model and city are enough to start. If you already have a scan report, include the exact code in your text.</p><a href="/#options">Tell us about your hybrid →</a></div></section></main><footer class="footer dark">
+<section class="shell section story"><div><h2>What does the visit cover?</h2><p>We scan the hybrid system, check the battery modules and explain the results. A warning light alone doesn’t tell you which parts to replace.</p><a href="/#pricing">See service pricing →</a></div><div><h2>What should I send?</h2><p>Your year, model and city are enough to start. If you already have a scan report, include the exact code in your text.</p><a href="/#options">Tell us about your hybrid →</a></div></section><nav aria-label="Battery guides" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:24px 16px;background:white;color:#152119"><a style="color:inherit" href="/hybrid-battery-replacement-cost/">Installed prices by car</a><a style="color:inherit" href="/check-hybrid-system-prius/">Prius warning lights</a></nav></main><footer class="footer dark">
  <div class="shell compactFoot">
   <div class="footLine"><a class="logo" href="/" aria-label="GoFix Today home">Go<span class="fx">Fix</span> Today</a><a class="footTel" href="tel:+16574782947" data-place="footer">(657) 478-2947</a></div>
   <details class="moreLinks"><summary>Services &amp; locations</summary>

@@ -18,12 +18,11 @@ test('one GoFix Clarity tag, no previews, debug or GPC',()=>{
 })
 test('Clarity receives event names only, never the quiz details',()=>{
   const {ctx,hits}=run()
-  vm.runInNewContext('function track(name, data) {'+html.split('function track(name, data) {')[1].split('function convert(')[0],ctx)
-  const names=['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error']
-  for(const name of [...names,'unknown']) ctx.track(name,{city:'Private'})
-  assert.deepEqual(Array.from(ctx.window.clarity.q, args=>Array.from(args)),names.map(n=>['event',n]))
-  assert.ok(!hits.some(h=>h[1]==='conversion'||h[1]==='quiz_error'))
+  const js=require('node:fs').readFileSync('pricing.js','utf8')
+  vm.runInNewContext(js.split('\n').find(s=>s.includes('const report ='))+'; report("quote_sms_intent",{city:"Private"})',ctx)
+  assert.deepEqual(Array.from(ctx.window.clarity.q, args=>Array.from(args)),[['event','quote_sms_intent']])
+  assert.ok(!hits.some(h=>h[1]==='conversion'))
   assert.match(html,/id="leadForm" data-clarity-mask="true"/)
-  assert.doesNotMatch(html,/sendBtn\.setAttribute\('href'/)
-  assert.match(html,/var href = smsHref\(buildMessage\(false\)\)/)
+  assert.doesNotMatch(js,/gtag\('event',\s*'conversion'|sendBtn\.setAttribute\('href'/)
+  assert.match(js,/window.location.href = sms\(message.value\)/)
 })

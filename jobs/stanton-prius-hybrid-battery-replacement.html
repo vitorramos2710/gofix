@@ -46,7 +46,25 @@
 }
 </script>
 <link rel="stylesheet" href="/jobs/visit.css">
-</head>
+<script defer src="/entry.js"></script><script id="gofix-measurement">
+(function () {
+  const project = 'zsr5hp0d5y';
+  const analytics = '';
+  if (!navigator.globalPrivacyControl && location.hostname !== 'gofixtoday.com' || navigator.globalPrivacyControl ||
+      new URLSearchParams(location.search).get('gofix_debug') === '1') return;
+  if (/^G-[A-Z0-9]+$/.test(analytics) && typeof window.gtag === 'function') {
+    window.gtag('config', analytics, {allow_google_signals:false, allow_ad_personalization_signals:false});
+  }
+  if (!/^[a-z0-9]+$/i.test(project) || window.clarity ||
+      document.querySelector('script[src*="clarity.ms/tag/"]')) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.clarity.ms/tag/' + project;
+  document.head.appendChild(tag);
+})();
+</script>
+<script defer src="/contact-events.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="siteHeader dark"><div class="shell headerRow">
@@ -88,6 +106,6 @@
 </article>
 <figure><img class="visitPhoto stanton" src="/stanton-prius.webp" width="864" height="1536" fetchpriority="high" alt="Black Toyota Prius with its hatch open and hybrid battery visible in a Stanton driveway">
 <figcaption>Toyota Prius · Stanton, CA</figcaption></figure>
-</div></main>
+</div><nav aria-label="Battery guides" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:24px 16px;background:white;color:#152119"><a style="color:inherit" href="/hybrid-battery-replacement-cost/">Installed prices by car</a><a style="color:inherit" href="/check-hybrid-system-prius/">Prius warning lights</a></nav></main>
 <footer><div class="shell"><a href="/#work">Explore local battery services</a></div></footer>
 </body></html>

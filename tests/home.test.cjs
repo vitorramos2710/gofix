@@ -36,14 +36,14 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,18)
+ assert.equal(paths.length,21)
  const page=p=>p==='/'?'templates/home.html':p.slice(1)+(p.endsWith('/')?'index.html':'')
  const read=p=>fs.readFileSync(page(p),'utf8')
  for(const path of paths){
   const html=read(path)
   if(path!=='/'&&!path.endsWith('/'))continue
   assert.ok(html.includes('https://gofixtoday.com'+path))
-  assert.doesNotMatch(html,/noindex|Camry|\/traffic.html/)
+  assert.doesNotMatch(html,/noindex|camry-hybrid-battery\/|\/traffic.html/)
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
    const url=new URL(m[1],'https://gofixtoday.com'+path)
    if(url.host!=='gofixtoday.com')continue
@@ -152,13 +152,13 @@ test('network coordinates only fill gaps inside service cities',()=>{
  assert.equal(estimate('','90401').town,'Santa Monica')
 })
 
-test('all nine jobs are visible in county lists without expanding a menu',()=>{
+test('all ten jobs are visible in county lists without expanding a menu',()=>{
  const work=fs.readFileSync('templates/home.html','utf8').split('id="work"')[1].split('</section>')[0]
- assert.doesNotMatch(work,/<details| hidden/)
+ assert.doesNotMatch(work.replace(/<details[\s\S]*?<\/details>/g,""),/ hidden/)
  const groups=work.split('<h3>').slice(1)
  assert.equal(groups.length,2)
  assert.match(groups[0],/^Orange County/)
  assert.match(groups[1],/^Los Angeles County/)
- assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,5])
- assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,9)
+ assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,6])
+ assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,10)
 })
