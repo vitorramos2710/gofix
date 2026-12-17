@@ -44,3 +44,30 @@ test('a search entry survives navigation without including any raw query or URL 
  vm.runInNewContext(read('entry.js'),ctx)
  assert.equal(ctx.window.goFixEntry,'P-SE')
 })
+test('the home button reaches pricing and only photographed visits are shown',()=>{
+ const s=read('templates/home.html')
+ assert.match(s,/href="#options">Check my price/)
+ assert.doesNotMatch(s,/What does “Check Hybrid System” mean|class="moreJobs"/)
+ assert.match(s,/href="\/hybrid-battery-replacement-cost\/">See prices by car/)
+ for(const url of routes){
+  const html=read(page(url))
+  if(!html.includes('id="work"'))continue
+  const work=html.split('id="work"')[1].split('</section>')[0]
+  assert.equal((work.match(/<img /g)||[]).length,10)
+  assert.doesNotMatch(work,/logCase|moreJobs/)
+ }
+})
+test('Pasadena keeps the pack photo without repeating the lead form',()=>{
+ const s=read('jobs/pasadena-prius-2008-hybrid-battery-replacement.html')
+ assert.doesNotMatch(s,/pasadena-prius-2008.webp/)
+ assert.match(s,/src="\/pasadena-pack-2008.jpg"/)
+ assert.doesNotMatch(s,/id="leadForm"|id="work"/)
+})
+test('the warning guide comes before the diagnostic and both comparison modes exist',()=>{
+ const s=read('check-hybrid-system-prius/index.html')
+ assert.match(s,/Park safely first/)
+ assert.ok(s.indexOf('id="warnings"')>0 && s.indexOf('id="warnings"')<s.indexOf('id="options"'))
+ const swap=read('hybrid-battery-replacement/index.html')
+ for (const choice of ['full','repair'])assert.ok(swap.includes('data-choice="'+choice+'"'))
+ assert.match(swap,/src="\/battery\/module-repair.mp4"/)
+})
