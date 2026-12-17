@@ -46,7 +46,7 @@ test('a search entry survives navigation without including any raw query or URL 
 })
 test('the home button reaches pricing and only photographed visits are shown',()=>{
  const s=read('templates/home.html')
- assert.match(s,/href="#options">Check my price/)
+ assert.match(s,/href="#options">See my options/)
  assert.doesNotMatch(s,/What does “Check Hybrid System” mean|class="moreJobs"/)
  assert.match(s,/href="\/hybrid-battery-replacement-cost\/">See prices by car/)
  for(const url of routes){
@@ -70,4 +70,14 @@ test('the warning guide comes before the diagnostic and both comparison modes ex
  const swap=read('hybrid-battery-replacement/index.html')
  for (const choice of ['full','repair'])assert.ok(swap.includes('data-choice="'+choice+'"'))
  assert.match(swap,/src="\/battery\/module-repair.mp4"/)
+})
+
+test('both animation sources ship and desktop dismissal excludes mobile services',()=>{
+  const html=read('hybrid-battery-replacement/index.html')
+  for (const file of ['full-replacement','module-repair']) {
+    assert.ok(html.includes('src="/battery/'+file+'.mp4"'))
+    assert.ok(fs.statSync('battery/'+file+'.mp4').size>10000)
+  }
+  assert.doesNotMatch(read('menu.js'),/siteHeader details/)
+  assert.match(read('templates/home.html'),/id="nextStep"/)
 })

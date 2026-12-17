@@ -253,3 +253,5 @@ body:has(#panel[open]){overflow:hidden}
  #work .county h3{font-size:17px}
 }
 @media(max-width:360px){#work .localCase{gap:9px}#work .localCase img{width:62px;height:62px}}
+
+#panel details a{display:flex;align-items:center;min-height:46px;touch-action:manipulation}

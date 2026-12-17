@@ -13,9 +13,18 @@
     quote.textContent = quote.hidden ? '' : inRange ? 'Full replacement · ' + car.dataset.price + ' installed with a 1-year warranty' : 'We’ll confirm pricing for this model year by text.'
     const symptoms = new FormData(form).getAll('symptom')
     const diagnosticOnly = symptoms.includes('Just need a diagnostic')
+    const tip = $('#nextStep')
+    if (tip) {
+      tip.hidden = !symptoms.length && (!car || year.value.length !== 4)
+      tip.textContent = tip.hidden ? '' : diagnosticOnly
+        ? 'Mobile testing is $150. We credit the full amount toward an approved repair or replacement.'
+        : symptoms.length
+          ? 'Start with a diagnostic. Share any scan codes or a dashboard photo once parked. Testing helps us tell whether a repair or a full pack makes sense.'
+          : 'If a few modules are weak, repair may be an option. If you already have a diagnosis, send the scan report so we can compare it with a full replacement.'
+    }
     longer.disabled=diagnosticOnly
     message.value = [
-      diagnosticOnly ? 'Hi GoFix, when can I schedule a mobile diagnostic?' : inRange ? 'Hi GoFix, can you confirm the ' + car.dataset.price + ' installed battery price and your next available visit?' : 'Hi GoFix, could you confirm the battery service options for my car?',
+      diagnosticOnly ? 'Hi GoFix, when can I schedule a mobile diagnostic?' : tip && symptoms.length ? 'Hi GoFix, could you help me decide whether I need a diagnostic, repair or replacement?' : inRange ? 'Hi GoFix, can you confirm the ' + car.dataset.price + ' installed battery price and your next available visit?' : 'Hi GoFix, could you confirm the battery service options for my car?',
       (year.value.trim() || name) && 'Vehicle: ' + [year.value.trim(),name].filter(Boolean).join(' '),
       city.value.trim() && 'Location: ' + city.value.trim(),
       symptoms.length && 'Symptoms: ' + symptoms.join(', '),
