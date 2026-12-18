@@ -1,0 +1,12 @@
+.localGuide .guidePrice{border:1px solid #ffffff35;border-radius:18px;background:#ffffff08;padding:clamp(18px,3vw,32px)}
+.guidePrice h2{font-size:22px;letter-spacing:-.04em;margin:0}
+.guidePrice dl{display:grid;grid-template-columns:1fr auto;gap:14px 6px;margin:20px 0;font-size:clamp(14px,3.6vw,17px)}
+.guidePrice dd{color:var(--lima);margin:0;text-align:right;font-weight:600}
+.guidePrice p{border-top:1px solid #ffffff36;padding-top:16px;line-height:1.5;font-size:15px;color:#dae1db}
+.guidePrice a{display:inline-block;color:var(--lima);padding:12px 0}
+.localGuide figure{margin:0;text-align:center}
+.localGuide .story figure>a{display:block;margin:0}
+.localGuide .story img{object-fit:contain;max-height:500px;background:#101713}
+.localGuide figcaption{margin-top:12px;font-size:15px}
+.localGuide .story a+h2{margin-top:32px}
+@media(max-width:800px){.localGuide .heroGrid{grid-template-columns:minmax(0,1fr)}.localGuide h1{font-size:clamp(32px,9.5vw,49px)}.localGuide .heroCtas .btn{font-size:15px;padding-inline:12px}}

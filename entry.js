@@ -3,7 +3,7 @@
  if (location.hostname !== 'gofixtoday.com' || navigator.globalPrivacyControl) return
  const q = new URLSearchParams(location.search)
  if (q.get('gofix_debug') === '1') return
- const entry = ({'/':'H','/prius-battery-replacement/':'P','/check-hybrid-system-prius/':'W','/hybrid-battery-replacement/':'R','/hybrid-battery-replacement-cost/':'C'})[location.pathname] || (location.pathname.startsWith('/jobs/') ? 'J' : 'O')
+ const entry = ({'/':'H','/westminster/':'T','/hawthorne/':'S','/service-areas/los-angeles.html':'L','/prius-battery-replacement/':'P','/check-hybrid-system-prius/':'W','/hybrid-battery-replacement/':'R','/hybrid-battery-replacement-cost/':'C'})[location.pathname] || (location.pathname.startsWith('/jobs/') ? 'J' : 'O')
  const ref = document.referrer ? new URL(document.referrer).hostname : ''
  const source = q.has('gclid') || /^(cpc|paid|ppc)$/i.test(q.get('utm_medium')) ? 'AD'
   : q.get('utm_campaign')==='gbp' || q.get('utm_source')==='google_maps' ? 'MP'
@@ -14,7 +14,7 @@
  let code=entry+'-'+source
  try {
    const first=sessionStorage.getItem(key)
-   if (/^[HPWRCJO]-(AD|MP|AI|SE|RF|UN)$/.test(first)) code=first
+   if (/^[HPWRCJOTSL]-(AD|MP|AI|SE|RF|UN)$/.test(first)) code=first
    else sessionStorage.setItem(key,code)
  } catch {}
  window.goFixEntry=code

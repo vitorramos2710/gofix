@@ -2,6 +2,9 @@
   const $ = selector => document.querySelector(selector)
   const form = $('#leadForm'), model = $('#model'), year = $('#fYear'), city = $('#fCity')
   const message = $('#message'), longer = $('#longer'), status = $('#status')
+  const requestedArea = new URLSearchParams(location.search).get('service')
+  const areasBySlug = {westminster:'Westminster',hawthorne:'Hawthorne',la:'Los Angeles'}
+  if (location.pathname==='/' && !city.value && Object.hasOwn(areasBySlug, requestedArea)) city.value=areasBySlug[requestedArea]
   const other = () => form.elements.vehicle.value === 'Other Toyota/Lexus Hybrid'
   function update() {
     $('#other').hidden = !other()
@@ -155,7 +158,7 @@ if (place && lookup) {
 }
 })();
 (()=>{const cityEl=document.getElementById("fCity");
-  var CITY_DATA = window.coverage = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Lancaster", "Sylmar"]}, "sb": {"name": "South Bay", "cities": ["Torrance"]}, "oc": {"name": "Orange County", "cities": ["Stanton", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Stanton", "Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine", "Lancaster", "Sylmar"]};
+  var CITY_DATA = window.coverage = {"regions": {"la": {"name": "Los Angeles", "cities": ["Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Lancaster", "Sylmar"]}, "sb": {"name": "South Bay", "cities": ["Torrance", "Hawthorne"]}, "oc": {"name": "Orange County", "cities": ["Stanton", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine"]}, "vc": {"name": "Ventura County", "cities": ["Thousand Oaks"]}}, "all": ["Stanton", "Santa Clarita", "Van Nuys", "Burbank", "Glendale", "Pasadena", "Los Angeles", "Santa Monica", "Malibu", "Culver City", "Inglewood", "Downey", "Whittier", "Long Beach", "Torrance", "Hawthorne", "Thousand Oaks", "Fullerton", "Anaheim", "Garden Grove", "Westminster", "Santa Ana", "Huntington Beach", "Costa Mesa", "Irvine", "Lancaster", "Sylmar"]};
   var mapSvg = document.getElementById('areaMap'); if(!mapSvg)return;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.regionTab'));
   var chipsEl = document.getElementById('cityChips');
@@ -171,6 +174,18 @@ if (place && lookup) {
     });
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.getAttribute('data-region') === activeRegion ? 'true' : 'false'); });
     chipsEl.innerHTML = '';
+    const guide = document.getElementById('cityGuide')
+    if (guide) {
+      const guides = {oc:['Westminster','/westminster/'],sb:['Hawthorne','/hawthorne/'],la:['Los Angeles','/service-areas/los-angeles.html']}
+      guide.replaceChildren()
+      guide.hidden = !guides[activeRegion]
+      if(!guide.hidden){
+        const [areaName,url]=guides[activeRegion], link=document.createElement('a')
+        link.href=url
+        link.textContent='Battery service in '+areaName+' →'
+        guide.append(link)
+      }
+    }
     if (!activeRegion) { promptEl.textContent = ''; return; }
     var reg = CITY_DATA.regions[activeRegion];
     promptEl.textContent = reg.name + ': tap your city to start your request.';

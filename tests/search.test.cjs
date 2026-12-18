@@ -4,8 +4,8 @@ const fs = require('node:fs')
 const read = f => fs.readFileSync(f,'utf8')
 const routes = [...read('sitemap.xml').matchAll(/<loc>https:\/\/gofixtoday.com(.*?)<\/loc>/g)].map(x=>x[1])
 const page = u => u==='/'?'templates/home.html':u.slice(1)+(u.endsWith('/')?'index.html':'')
-test('all 21 pages have unique canonicals, working internal destinations and one Clarity loader',()=>{
- assert.equal(new Set(routes).size,21)
+test('all 23 pages have unique canonicals, working internal destinations and one Clarity loader',()=>{
+ assert.equal(new Set(routes).size,23)
  for(const u of routes){
   const s=read(page(u))
   assert.equal((s.match(/<h1\b/g)||[]).length,1,u)
@@ -80,4 +80,26 @@ test('both animation sources ship and desktop dismissal excludes mobile services
   }
   assert.doesNotMatch(read('menu.js'),/siteHeader details/)
   assert.match(read('templates/home.html'),/id="nextStep"/)
+})
+test('city guides have accurate service areas, first-touch attribution and working quiz links',()=>{
+ const vm=require('node:vm')
+ for(const [path,city,ref] of [['/westminster/','Westminster','T'],['/hawthorne/','Hawthorne','S'],['/service-areas/los-angeles.html','Los Angeles','L']]){
+  const html=read(page(path))
+  const link=html.match(/href="(\/\?service=[a-z]+#options)"/)[1]
+  const cityInput={value:''}
+  const init=read('pricing.js').split('  const requestedArea')[1].split('  const other')[0]
+  vm.runInNewContext('const requestedArea'+init,{location:new URL(link,'https://example.org'),URLSearchParams,city:cityInput})
+  assert.equal(cityInput.value,city)
+  if(ref!=='L'){
+    const schema=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
+    assert.equal(schema.areaServed.name,city+', CA')
+    assert.equal(schema['@type'],'Service')
+    assert.match(read('templates/home.html'),new RegExp('href="'+path+'"'))
+  }
+  const cache=new Map(),ctx={window:{},navigator:{},document:{referrer:'https://www.google.com/'},location:{hostname:'gofixtoday.com',pathname:path,search:''},URLSearchParams,URL,sessionStorage:{getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)}}
+  vm.runInNewContext(read('entry.js'),ctx)
+  ctx.location.pathname='/'
+  vm.runInNewContext(read('entry.js'),ctx)
+  assert.equal(ctx.window.goFixEntry,ref+'-SE')
+ }
 })

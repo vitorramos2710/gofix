@@ -36,7 +36,7 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,21)
+ assert.equal(paths.length,23)
  const page=p=>p==='/'?'templates/home.html':p.slice(1)+(p.endsWith('/')?'index.html':'')
  const read=p=>fs.readFileSync(page(p),'utf8')
  for(const path of paths){
