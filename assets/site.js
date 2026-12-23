@@ -261,51 +261,115 @@ if (form) {
       'Ref: ' + quoteRef
     ].filter(Boolean).join('\n')
   }
+  const steps = ['Year', 'Model', 'City', 'Issue']
+  const pick = k => $('#pick' + k)
+  const validModel = () => !!vehicle() && (!isOther() || /\p{L}/u.test(model.value))
+  const validCity = () => CITY.test(city.value.trim())
+  const pending = () => !yearOk() || !fits() ? 'Year' : !validModel() ? 'Model' : !validCity() ? 'City' : 'Issue'
+  const captions = {
+    'Red triangle': 'a red triangle', 'Check Hybrid System': '“Check Hybrid System”',
+    'P0A80 code': 'a P0A80 code', 'Lower MPG': 'lower MPG', 'Won’t accelerate': 'a loss of power',
+    'Check engine light': 'the check engine light', 'Battery drops fast': 'the battery draining fast',
+    'Loud battery fan': 'a loud battery fan', 'Won’t start': 'the car won’t start',
+    'Diagnostic only': 'I just need a diagnostic'
+  }
+  function fill(k, value, hint) {
+    const button = pick(k)
+    const text = $('.t', button)
+    if (text.textContent !== (value || hint)) text.textContent = value || hint
+    button.classList.toggle('full', !!value)
+  }
   function refresh() {
     if (!yearOk()) year.value = ''
-    const v = vehicle()
-    $('#visitCar').textContent = v && !isOther() ? v.closest('.chip').querySelector('span').textContent : 'hybrid'
+    const v = vehicle(), issues = symptoms()
+    const first = issues.find(s => s !== 'Diagnostic only') || issues[0]
+    const issue = first && (captions[first] || first) + (issues.length > 1 ? ' +' + (issues.length - 1) : '')
+    $('#noticed').hidden = first === 'Diagnostic only'
     $('#other').hidden = !isOther()
+    fill('Year', year.value, 'year')
+    fill('Model', isOther() ? model.value.trim() : v?.closest('.chip').querySelector('span').textContent, 'model')
+    fill('City', city.value.trim(), 'city or ZIP')
+    fill('Issue', issue, 'a warning or symptom')
     $$('[data-year]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year.value)))
     $$('[data-city-pick]', form).forEach(b => b.setAttribute('aria-pressed', String(slug(b.dataset.cityPick) === slug(city.value.trim()))))
-    const mismatch = !fits()
-    $('#errYear').textContent = mismatch ? 'For this model, choose ' + minYear() + '–2015 or change the model.' : 'Choose your model year.'
-    $('#errYear').hidden = !mismatch
+    $('#errYear').textContent = fits() ? 'Choose your model year.' : 'For this model, choose ' + minYear() + '–2015 or change the model.'
+    $('#errYear').hidden = fits()
     if (vehicle()) $('#errVehicle').hidden = true
-    if (!isOther() || /\p{L}/u.test(model.value)) $('#errModel').hidden = true
-    if (CITY.test(city.value.trim())) $('#errCity').hidden = true
+    if (validModel()) $('#errModel').hidden = true
+    if (validCity()) $('#errCity').hidden = true
   }
-  function validate() {
-    const checks = [
-      ['Model', 'errVehicle', !!vehicle()],
-      ['Model', 'errModel', !isOther() || /\p{L}/u.test(model.value)],
-      ['Year', 'errYear', yearOk() && fits()],
-      ['City', 'errCity', CITY.test(city.value.trim())]
-    ]
-    for (const [, id, ok] of checks) $('#' + id).hidden = ok
-    const bad = checks.find(([, , ok]) => !ok)
-    if (!bad) return true
-    const target = tray(bad[0])
-    target.scrollIntoView({ block: 'center', behavior: motion.matches ? 'auto' : 'smooth' })
-    target.focus({ preventScroll: true })
-    return false
+
+  // Keep completed answers editable. Only the current question is shown.
+  function show(k, focus = true) {
+    for (const name of steps) {
+      tray(name).hidden = name !== k
+      pick(name).setAttribute('aria-expanded', String(name === k))
+    }
+    if (!k || !focus) return
+    const panel = tray(k)
+    panel.focus({ preventScroll: true })
+    const rect = panel.getBoundingClientRect()
+    if (rect.top < 76 || rect.bottom > innerHeight - 8) {
+      panel.scrollIntoView({block:'nearest', behavior:motion.matches ? 'auto' : 'smooth'})
+    }
   }
   function answer() {
     if (!started) { started = true; track('form_start', { lead_type: 'hybrid_battery' }) }
     refresh()
   }
+  function next() {
+    answer()
+    show(pending())
+  }
+  function confirmInput(k) {
+    const input = k === 'City' ? city : model
+    const valid = k === 'City' ? validCity() : validModel()
+    if (!valid) {
+      $(k === 'City' ? '#errCity' : '#errModel').hidden = false
+      input.focus()
+      return
+    }
+    next()
+  }
   form.addEventListener('input', answer)
-  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer() } })
+  for (const k of steps) {
+    pick(k).onclick = () => {
+      if (k === 'Model' && yearOk()) return show(k)
+      const target = steps.indexOf(k) > steps.indexOf(pending()) ? pending() : k
+      show(target)
+    }
+    tray(k).addEventListener('keydown', e => {
+      if (e.key === 'Escape') { show(null); pick(k).focus() }
+      if (e.key !== 'Enter' || !e.target.matches('input')) return
+      e.preventDefault()
+      if (e.target === model || e.target === city) confirmInput(k)
+      else if (e.target.name === 'vehicle') e.target.click()
+    })
+    const button = $('[data-next]', tray(k))
+    if (button) button.onclick = () => confirmInput(k)
+  }
+  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; next() } })
+  $$('[name=vehicle]', form).forEach(r => {
+    r.addEventListener('click', () => {
+      if (isOther()) { answer(); model.focus() }
+      else next()
+    })
+  })
   $$('[data-city-pick]', form).forEach(b => {
     b.onclick = () => {
       city.value = b.dataset.cityPick
       city.dispatchEvent(new Event('input', { bubbles: true }))
+      show(pending())
     }
   })
   form.addEventListener('submit', e => {
     e.preventDefault()
     refresh()
-    if (!validate()) { track('quiz_error'); return }
+    if (pending() !== 'Issue' || tray('Issue').hidden) {
+      show(pending())
+      track('quiz_error')
+      return
+    }
     track('quiz_complete', { quiz_model: [year.value, vehicle().value].join(' '), quiz_symptoms_count: symptoms().length, has_gclid: hasGclid, lead_type: 'hybrid_battery' })
     convert('quiz_complete')
     /* Build the personalized SMS only on submission. */
@@ -326,8 +390,16 @@ if (form) {
     if (c) { c.checked = true; refresh() }
   }))
   $$('[data-three]').forEach(a => a.addEventListener('click', () => { three = true; refresh() }))
-  addEventListener('pageshow', refresh)
+  const resume = () => { refresh(); show(pending(), false) }
+  $$('a[href="#options"]').forEach(a => a.addEventListener('click', resume))
+  addEventListener('gofix:city', resume)
+  addEventListener('hashchange', () => { if (location.hash === '#options') resume() })
+  addEventListener('pageshow', () => {
+    refresh()
+    if (location.hash === '#options' && steps.every(k => tray(k).hidden)) resume()
+  })
   refresh()
+  if (location.hash === '#options') resume()
 
   /* Home headline follows a service city typed into the form. */
   const place = $('#place'), lookup = $('#areaNames')
@@ -390,6 +462,7 @@ if (map && regions) {
         city.value = name
         track('map_city_select', { region: active })
         city.dispatchEvent(new Event('input', { bubbles: true }))
+        dispatchEvent(new Event('gofix:city'))
         $('#options').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth' })
       }
       chips.append(b)

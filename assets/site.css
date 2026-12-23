@@ -527,13 +527,29 @@ p+.legal{margin-top:20px}
  #trayIssue .chip{padding-inline:5px;gap:4px}
  #trayModel .chip:has(:checked)::after{top:3px;right:4px}
 }
+
+/* Tap the sentence to start or edit one answer at a time. */
+.quoteGrid{grid-template-columns:minmax(0,1fr);gap:18px}
+.say{font-size:clamp(24px,6.7vw,37px);letter-spacing:-.036em;line-height:1.69;font-weight:500;text-wrap:wrap}
+.blank{display:inline-block;max-width:calc(100% - .45em);padding:2px .36em 4px;min-height:44px;vertical-align:baseline;border:0;border-radius:10px;background:white;color:#57634c;box-shadow:inset 0 -3px #a6b39c;line-height:1.28;letter-spacing:inherit;cursor:pointer;overflow-wrap:anywhere;text-align:left}
+.blank.full{color:#355407;font-weight:600;box-shadow:inset 0 -3px #9dc52c}
+.blank[aria-expanded=true]{outline:2px solid var(--ink);outline-offset:-1px;box-shadow:none}
+.blank:focus-visible{outline:3px solid #557a0d;outline-offset:2px}
+.quote .tray{scroll-margin-block:8px}
+.quote .tray legend span{font-size:14px;letter-spacing:0;line-height:24px}
+.typedRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.typedRow .btn{min-height:48px;padding:10px 18px}
+.visitSend{margin-top:16px}
+@media(max-width:374px){
+ .quote .tray legend{font-size:16px;line-height:24px}
+ .quote .tray legend span{font-size:12px}
+ .say{line-height:1.95}
+}
 @media(min-width:760px){
- .quote .shell{max-width:1020px}
- .quoteGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .quote .shell{max-width:840px}
  .quote .head p{font-size:18px}
  .quote .tray{padding:20px}
- .quote .chip{font-size:15px}
- .quote .years{grid-template-columns:repeat(3,minmax(0,1fr))}
- #trayYear .chip{min-height:58px}
- #trayCity .chip{min-height:70px}
+ .quote .chip{font-size:16px;min-height:50px}
+ #trayModel .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #trayCity .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
