@@ -238,21 +238,43 @@ if (form) {
   const availableYears = new Set($$('[data-year]', form).map(button => button.dataset.year))
   const yearOk = () => availableYears.has(year.value)
 
-  /* One question is open at a time. An answer opens the next question that is still empty. */
-  let seenIssue = symptoms().length > 0
+  // Model years for the US vehicles on the price list.
+  const firstYear = { 'Prius C': 2012, 'Prius V': 2012, 'Lexus CT 200h': 2011 }
+  const models = $$('[name=vehicle]', form)
+  const fits = value => !yearOk() || +year.value >= (firstYear[value] || 2005)
+  const customFits = () => {
+    const typed = model.value.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^toyota/, '')
+    if (typed === 'priusc' || typed === 'priusv') return fits('Prius C')
+    if (/^(lexus)?ct200h$/.test(typed)) return fits('Lexus CT 200h')
+    return true
+  }
+  const syncModels = () => {
+    for (const r of models) {
+      r.disabled = !fits(r.value)
+      r.closest('.chip').hidden = r.disabled
+      if (r.disabled) r.checked = false
+    }
+  }
   const done = {
     Year: yearOk,
-    Model: () => !!vehicle() && (!isOther() || /\p{L}/u.test(model.value)),
-    City: () => CITY.test(city.value.trim()),
-    Issue: () => seenIssue
+    Model: () => !!vehicle() && fits(vehicle().value) && (!isOther() || (/\p{L}/u.test(model.value) && customFits())),
+    City: () => CITY.test(city.value.trim())
   }
-  const open = k => { for (const s of steps) { tray(s).hidden = s !== k; pick(s).setAttribute('aria-expanded', String(s === k)) } $('#sendBtn').hidden = !!k }
-  const advance = from => {
-    const next = steps.find(s => !done[s]())
-    open(next)
+  const nextStep = () => ['Year', 'Model', 'City'].find(k => !done[k]()) || 'Issue'
+  const open = k => {
+    for (const s of steps) {
+      tray(s).hidden = s !== k
+      if (s !== 'Issue') pick(s).setAttribute('aria-expanded', String(s === k))
+    }
+    $('#visitEdit').hidden = k !== 'Issue'
+  }
+  const advance = () => {
     refresh()
-    ;(next ? tray(next) : pick(from)).focus({ preventScroll: true })
+    const next = nextStep()
+    open(next)
+    tray(next).focus({ preventScroll: true })
   }
+  $('#visitEdit').onclick = () => { open('Year'); tray('Year').focus({ preventScroll: true }) }
   const blank = (k, text, empty) => {
     const t = $('.t', pick(k))
     if (t.textContent !== (text || empty)) t.textContent = text || empty
@@ -262,12 +284,9 @@ if (form) {
   function buildMessage() {
     const v = vehicle(), sy = symptoms(), diag = sy.includes('Diagnostic only')
     const name = isOther() ? model.value.trim() : v ? v.value : ''
-    /* A calm opening. Prices stay on the page and in the reply. */
-    const car = name || 'hybrid'
     return [
       diag ? 'Hi GoFix! I’d like to book a mobile diagnostic. When could you come out?'
-        : sy.length ? 'Hi GoFix! I’m having some trouble with my ' + car + '. Could you send pricing and availability?'
-        : 'Hi GoFix! Could I get a quote for my ' + car + '? When is your next opening?',
+        : 'Hi GoFix! I’d like to book a visit. When’s your next opening?',
       'Vehicle: ' + year.value + ' ' + name,
       'Location: ' + city.value.trim(),
       sy.length && 'Issue: ' + sy.join(', '),
@@ -277,14 +296,13 @@ if (form) {
   }
   function refresh() {
     if (!yearOk()) year.value = ''
-    const v = vehicle(), on = signs(), diag = symptoms().includes('Diagnostic only')
+    syncModels()
+    const v = vehicle()
+    $('#visitCar').textContent = v && !isOther() ? v.closest('.chip').textContent : 'hybrid'
     $('#other').hidden = !isOther()
     blank('Year', yearOk() && year.value, 'year')
     blank('Model', isOther() ? model.value.trim() || 'other hybrid' : v ? v.closest('.chip').textContent : '', 'model')
     blank('City', city.value.trim(), 'city or ZIP')
-    const first = on.find(e => e.value === 'Diagnostic only') || on[0]
-    blank('Issue', first ? first.dataset.say + (on.length > 1 && !diag ? ' +' + (on.length - 1) : '') : '', 'what’s wrong')
-    $('#noticed').hidden = diag
     $$('[data-year]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year.value)))
     $$('[data-city-pick]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cityPick === city.value.trim())))
   }
@@ -292,9 +310,10 @@ if (form) {
     const bad = only || steps.find(k => k !== 'Issue' && !done[k]())
     $('#errYear').hidden = bad !== 'Year'
     $('#errVehicle').hidden = bad !== 'Model' || isOther()
+    $('#errModel').textContent = customFits() ? 'Enter your model.' : 'Check the year for this model.'
     $('#errModel').hidden = bad !== 'Model' || !isOther()
     $('#errCity').hidden = bad !== 'City'
-    for (const k of steps) pick(k).classList.toggle('bad', k === bad)
+    for (const k of Object.keys(done)) pick(k).classList.toggle('bad', k === bad)
     if (bad) { open(bad); tray(bad).scrollIntoView({ block: 'center', behavior: motion.matches ? 'auto' : 'smooth' }); tray(bad).focus({ preventScroll: true }) }
     return !bad
   }
@@ -308,28 +327,25 @@ if (form) {
   }
   form.addEventListener('input', answer)
   steps.forEach(k => {
-    pick(k).onclick = () => { open(tray(k).hidden ? k : null); if (k === 'Issue') seenIssue = true }
+    if (k === 'Issue') return
+    pick(k).onclick = () => { open(k); tray(k).focus({ preventScroll: true }) }
     const next = () => {
-      if (k === 'Issue') seenIssue = true
       if (!done[k]()) return validate(k)
-      advance(k)
+      advance()
     }
     $$('[data-next]', tray(k)).forEach(b => { b.onclick = next })
-    let tapped = false
-    tray(k).addEventListener('pointerdown', () => { tapped = true })
     tray(k).addEventListener('keydown', e => {
-      tapped = false
-      if (e.key === 'Escape') { open(); pick(k).focus() }
+      if (e.key === 'Escape') { open(nextStep()); pick(k).focus() }
       if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next() }
     })
     /* A tap on a model is a final answer. Arrow keys only move through the list. */
-    tray(k).addEventListener('change', e => {
-      if (!tapped || e.target.name !== 'vehicle') return
-      if (isOther()) model.focus(); else advance(k)
+    tray(k).addEventListener('click', e => {
+      if (e.target.name !== 'vehicle' || !e.detail) return
+      if (isOther()) { refresh(); model.focus() } else advance()
     })
   })
-  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer(); advance('Year') } })
-  $$('[data-city-pick]', form).forEach(b => { b.onclick = () => { city.value = b.dataset.cityPick; city.dispatchEvent(new Event('input', { bubbles: true })); advance('City') } })
+  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer(); advance() } })
+  $$('[data-city-pick]', form).forEach(b => { b.onclick = () => { city.value = b.dataset.cityPick; city.dispatchEvent(new Event('input', { bubbles: true })); advance() } })
   form.addEventListener('submit', e => {
     e.preventDefault()
     refresh()
@@ -344,14 +360,19 @@ if (form) {
   })
   $$('[data-model]').filter(a => a !== form).forEach(a => a.addEventListener('click', () => {
     const r = $$('[name=vehicle]', form).find(r => r.value === a.dataset.model)
-    if (r) { r.checked = true; open(steps.find(s => !done[s]())); refresh(); track('select_price_model', { model: r.value }) }
+    if (!r) return
+    if (!fits(r.value)) year.value = ''
+    r.checked = true
+    refresh()
+    open(nextStep())
+    track('select_price_model', { model: r.value })
   }))
   $$('[data-symptom]').forEach(a => a.addEventListener('click', () => {
     const c = $$('[name=symptom]', form).find(c => c.value === a.dataset.symptom)
-    if (c) { c.checked = seenIssue = true; refresh() }
+    if (c) { c.checked = true; refresh() }
   }))
   $$('[data-three]').forEach(a => a.addEventListener('click', () => { three = true; refresh() }))
-  const restore = () => { open(steps.find(s => !done[s]())); refresh() }
+  const restore = () => { refresh(); open(nextStep()) }
   addEventListener('pageshow', restore)
   addEventListener('gofix:next', restore)
   restore()
