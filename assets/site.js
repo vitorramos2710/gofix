@@ -221,7 +221,7 @@ $$('.warn summary').forEach(s => s.addEventListener('click', () => { const w = s
 /* ---------- quote form ---------- */
 const form = $('#leadForm')
 if (form) {
-  const year = $('#fYear'), city = $('#fCity'), model = $('#model'), message = $('#message'), tray = k => $('#tray' + k), pick = k => $('#pick' + k)
+  const year = $('#fYear'), city = $('#fCity'), model = $('#model'), tray = k => $('#tray' + k), pick = k => $('#pick' + k)
   const steps = ['Year', 'Model', 'City', 'Issue']
   const CITY = /^(?:\d{5}|(?=.*\p{L}.*\p{L})[\p{L}\p{M} .'’,-]+(?: \d{5})?)$/u
   let three = false
@@ -235,7 +235,8 @@ if (form) {
   const isOther = () => vehicle()?.value === 'Other hybrid'
   const signs = () => $$('[name=symptom]:checked', form)
   const symptoms = () => signs().map(e => e.value)
-  const yearOk = () => /^\d{4}$/.test(year.value) && +year.value >= 1997 && +year.value <= new Date().getFullYear() + 1
+  const availableYears = new Set($$('[data-year]', form).map(button => button.dataset.year))
+  const yearOk = () => availableYears.has(year.value)
 
   /* One question is open at a time. An answer opens the next question that is still empty. */
   let seenIssue = symptoms().length > 0
@@ -258,7 +259,7 @@ if (form) {
     pick(k).classList.toggle('full', !!text)
   }
 
-  function buildMessage(gap = '') {
+  function buildMessage() {
     const v = vehicle(), sy = symptoms(), diag = sy.includes('Diagnostic only')
     const name = isOther() ? model.value.trim() : v ? v.value : ''
     /* A calm opening. Prices stay on the page and in the reply. */
@@ -266,17 +267,16 @@ if (form) {
     return [
       diag ? 'Hi GoFix! I’d like to book a mobile diagnostic. When could you come out?'
         : sy.length ? 'Hi GoFix! I’m having some trouble with my ' + car + '. Could you send pricing and availability?'
-        : 'Hi GoFix! Could I get a quote for my ' + car + '. When is your next opening?',
-      'Vehicle: ' + ([year.value.trim(), name].filter(Boolean).join(' ') || gap),
-      'Location: ' + (city.value.trim() || gap),
+        : 'Hi GoFix! Could I get a quote for my ' + car + '? When is your next opening?',
+      'Vehicle: ' + year.value + ' ' + name,
+      'Location: ' + city.value.trim(),
       sy.length && 'Issue: ' + sy.join(', '),
       three && !diag && 'Please include the 3-year warranty price.',
       'Ref: ' + quoteRef
     ].filter(Boolean).join('\n')
   }
   function refresh() {
-    const y = year.value.replace(/\D/g, '').slice(0, 4)
-    if (y !== year.value) year.value = y
+    if (!yearOk()) year.value = ''
     const v = vehicle(), on = signs(), diag = symptoms().includes('Diagnostic only')
     $('#other').hidden = !isOther()
     blank('Year', yearOk() && year.value, 'year')
@@ -287,7 +287,6 @@ if (form) {
     $('#noticed').hidden = diag
     $$('[data-year]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year.value)))
     $$('[data-city-pick]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cityPick === city.value.trim())))
-    message.textContent = buildMessage('…')
   }
   function validate(only) {
     const bad = only || steps.find(k => k !== 'Issue' && !done[k]())
@@ -331,26 +330,17 @@ if (form) {
   })
   $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer(); advance('Year') } })
   $$('[data-city-pick]', form).forEach(b => { b.onclick = () => { city.value = b.dataset.cityPick; city.dispatchEvent(new Event('input', { bubbles: true })); advance('City') } })
-  $('#yearMore').onclick = e => { $('#yearOther').hidden = false; e.currentTarget.setAttribute('aria-expanded', 'true'); year.focus() }
-  year.addEventListener('input', () => { if (yearOk() && !$('#yearOther').hidden) advance('Year') })
   form.addEventListener('submit', e => {
     e.preventDefault()
     refresh()
     if (!validate()) { track('quiz_error'); return }
     track('quiz_complete', { quiz_model: [year.value, vehicle().value].join(' '), quiz_symptoms_count: symptoms().length, has_gclid: hasGclid, lead_type: 'hybrid_battery' })
     convert('quiz_complete')
-    /* The link with the personalized text exists only at this moment. The preview above it stays masked. */
+    /* Build the personalized SMS only on submission. */
     var href = smsHref(buildMessage())
     track('message_click', { placement: 'quote_form' })
     convert('message_click')
     if (!TEST_MODE) location.href = href
-  })
-  const copy = $('#copyDraft'), status = $('#copyStatus')
-  if (copy && status) copy.addEventListener('click', async () => {
-    refresh(); if (!validate()) return
-    const text = buildMessage();
-    try { await navigator.clipboard.writeText(text); status.textContent = 'Copied. Paste into a text to (657) 478-2947.'; track('message_copy') }
-    catch (_) { const r = document.createRange(); r.selectNodeContents(message); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); status.textContent = 'Select and copy the message above, then text (657) 478-2947.' }
   })
   $$('[data-model]').filter(a => a !== form).forEach(a => a.addEventListener('click', () => {
     const r = $$('[name=vehicle]', form).find(r => r.value === a.dataset.model)

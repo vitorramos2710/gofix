@@ -176,7 +176,7 @@ ul,ol{list-style:none}
 .chip{position:relative;display:flex;justify-content:center;border:0;color:inherit;font-family:inherit;align-items:center;min-height:46px;padding:8px 14px;border-radius:10px;background:var(--sage);font-weight:600;font-size:16px;line-height:1.2;letter-spacing:-.015em;cursor:pointer;transition:background .15s}
 .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .chip:hover{background:#dfe6d6}
-.years{display:grid;grid-template-columns:repeat(4,1fr)}.years .chip{padding-inline:4px}.wideChip{grid-column:1/-1}
+.years{display:grid;grid-template-columns:repeat(4,1fr)}.years .chip{padding-inline:4px}
 .chip:has(:checked),.chip[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .chip:has(:focus-visible),.chip:focus-visible{outline:3px solid #6f9a12;outline-offset:2px}
 .typed{padding-top:12px}
@@ -186,10 +186,8 @@ ul,ol{list-style:none}
 .inp{width:100%;min-height:50px;padding:10px 12px;font-size:18px;border-radius:10px;border:1px solid #748378;background:var(--white)}
 .inp:focus{outline:0;border-color:#304c23;box-shadow:0 0 0 3px #d0ec89}
 .inp[aria-invalid=true]{border-color:#9c2515}
-.sendRow{margin-top:24px}
+#sendBtn{margin-top:20px}
 .send{width:100%;font-size:18px;gap:10px}.send[hidden]{display:none}.tray .send{margin-top:16px}.send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.draft h3{font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted);text-align:right;margin-bottom:6px}
-.draft p{margin:0 0 18px 34px;padding:13px 16px;border-radius:20px 20px 5px 20px;background:var(--ink);color:#fff;font-size:16px;line-height:1.42;white-space:pre-line;text-wrap:wrap;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
 
 /* x-ray: the car with its pack lit */
@@ -448,7 +446,7 @@ p+.legal{margin-top:20px}
  .hero{padding-block:34px 72px}.homeHero{padding-top:66px}
  .heroGrid{grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
  .heroGrid:has(.scan,.film){grid-template-columns:.92fr 1.08fr;gap:60px}
- .quoteGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:start}.quote .head{margin-bottom:26px}.say{font-size:42px;line-height:1.56}.sendRow{margin:0;padding-top:10px}
+ .quote .shell{max-width:840px}.quote .head{margin-bottom:26px}.say{font-size:42px;line-height:1.56}
  .heroGrid:has(.scan){align-items:start}.heroGrid:has(.scan)>div:first-child{padding-top:44px}
  .scan .hood{margin-inline:0;border-radius:22px;padding:30px 26px 40px}
  .filmSteps{grid-template-columns:repeat(4,1fr)}
@@ -494,8 +492,3 @@ p+.legal{margin-top:20px}
 .cityList a{font-weight:600;color:var(--leaf)}
 .jobShot img{aspect-ratio:3/4}
 @media(min-width:900px){.cityList{grid-template-columns:repeat(4,1fr)}.jobShot img{aspect-ratio:4/5}}
-
-/* Rev7: transparent SMS handoff and keyboard-accessible fallback. */
-.copyDraft{display:block;margin:12px auto 0;padding:10px 14px;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.copyDraft:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.sendNote{margin:5px 0 0;font-size:13px;line-height:1.5;color:inherit;opacity:.8;text-align:center}
