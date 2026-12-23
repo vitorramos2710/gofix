@@ -396,10 +396,9 @@ if (form) {
   addEventListener('hashchange', () => { if (location.hash === '#options') resume() })
   addEventListener('pageshow', () => {
     refresh()
-    if (location.hash === '#options' && steps.every(k => tray(k).hidden)) resume()
+    if (steps.every(k => tray(k).hidden)) resume()
   })
-  refresh()
-  if (location.hash === '#options') resume()
+  resume()
 
   /* Home headline follows a service city typed into the form. */
   const place = $('#place'), lookup = $('#areaNames')
