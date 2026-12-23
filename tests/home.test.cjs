@@ -36,12 +36,15 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,18)
+ assert.equal(paths.length,30)
+ assert.equal(new Set(paths).size,paths.length)
+ assert.ok(fs.readFileSync('templates/home.html','utf8').includes('<!--service-lookup-->'))
+ for (const p of ['/','/hybrid-battery-replacement-cost/','/p0a80/','/es/bateria-hibrida/','/jobs/','/check-hybrid-system-prius/']) assert.ok(paths.includes(p))
  const page=p=>p==='/'?'templates/home.html':p.slice(1)+(p.endsWith('/')?'index.html':'')
  const read=p=>fs.readFileSync(page(p),'utf8')
  for(const path of paths){
   const html=read(path)
-  if(path!=='/'&&!path.endsWith('/'))continue
+  assert.match(html,/<link rel="canonical"/);
   assert.ok(html.includes('https://gofixtoday.com'+path))
   assert.doesNotMatch(html,/noindex|Camry|\/traffic.html/)
   for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
@@ -51,7 +54,7 @@ test('root resolves through Vercel and all public assets exist',()=>{
    if(url.hash)assert.ok(read(url.pathname).includes('id="'+url.hash.slice(1)+'"'),path+' '+url.hash)
   }
   for(const m of html.matchAll(/<script(.*?)>([\s\S]*?)<\/script>/g)){
-   if(m[1].includes('ld+json'))JSON.parse(m[2])
+   if(m[1].includes('json'))JSON.parse(m[2])
    else new Function(m[2])
   }
  }
@@ -121,18 +124,19 @@ test('new Prius jobs keep the requested order, photos and case-specific warranti
   assert.ok(pos>prev)
   prev=pos
   const html=fs.readFileSync(path,'utf8'),url='https://gofixtoday.com/'+path
-  const data=JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])
+  const data=JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])['@graph'].find(x=>x['@type']==='WebPage')
+  const article=html.split('<article')[1].split('</article>')[0]
   assert.equal(data.url,url)
   assert.equal(data.image,'https://gofixtoday.com/'+slug+'-prius.webp')
   assert.ok(sitemap.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'))
   assert.ok(fs.existsSync(slug+'-prius.webp')&&html.includes('src="/'+slug+'-prius.webp"'))
-  assert.equal(html.match(/([0-9]+)-year warranty/)?.[1]||'0',String(years))
+  assert.equal(article.match(/([0-9]+)-year warranty/)?.[1]||'0',String(years))
   if(service==='repair'){
-    assert.match(html,/3-month warranty/)
+    assert.match(article,/3-month warranty/)
     assert.match(data.description,/3-month repair warranty/)
-    assert.doesNotMatch(html,/1-year/)
+    assert.doesNotMatch(article,/1-year/)
   }
-  assert.doesNotMatch(html,/Garden Grove|2015 Toyota Prius/)
+  assert.doesNotMatch(article,/Garden Grove|2015 Toyota Prius/)
  }
 })
 
@@ -152,13 +156,13 @@ test('network coordinates only fill gaps inside service cities',()=>{
  assert.equal(estimate('','90401').town,'Santa Monica')
 })
 
-test('all nine jobs are visible in county lists without expanding a menu',()=>{
+test('all ten featured jobs are visible in county lists without expanding a menu',()=>{
  const work=fs.readFileSync('templates/home.html','utf8').split('id="work"')[1].split('</section>')[0]
  assert.doesNotMatch(work,/<details| hidden/)
  const groups=work.split('<h3>').slice(1)
  assert.equal(groups.length,2)
  assert.match(groups[0],/^Orange County/)
  assert.match(groups[1],/^Los Angeles County/)
- assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,5])
- assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,9)
+ assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,6])
+ assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,10)
 })
