@@ -158,11 +158,6 @@ ul,ol{list-style:none}
 .quote{background:#e9efe0}
 .quote .head{margin-bottom:22px}
 @media(scripting:none){#leadForm{display:none}}
-.blank{display:inline-block;vertical-align:baseline;max-width:calc(100% - .4em);margin:0 1px 0 0;padding:0 10px 2px;border:0;border-radius:9px;background:var(--white);box-shadow:inset 0 -3px 0 #a9b6a0;color:#5c6757;font:inherit;line-height:1.36;letter-spacing:inherit;text-align:left;white-space:normal;cursor:pointer;transition:box-shadow .2s,color .2s}
-.blank.full{color:#33520b;font-weight:600;box-shadow:inset 0 -3px 0 #9cc41c}
-.blank.upNext,.blank[aria-expanded=true]{box-shadow:0 0 0 2px var(--ink)}
-.blank:focus-visible{outline:3px solid #6f9a12;outline-offset:2px}
-.blank.bad{box-shadow:0 0 0 2px #9c2515}
 .err{color:#9c2515;font-size:15.5px;font-weight:600;margin-top:6px}
 .tray{margin:20px 0 0;padding:16px;border:0;border-radius:16px;background:var(--white);box-shadow:0 10px 26px #26331c1f;min-width:0;animation:rise .25s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(-6px)}}
@@ -178,8 +173,7 @@ ul,ol{list-style:none}
 .chip:has(:checked),.chip[aria-pressed=true]{background:var(--ink);color:var(--white)}
 .chip:has(:focus-visible),.chip:focus-visible{outline:3px solid #6f9a12;outline-offset:2px}
 .typed{padding-top:12px}
-.typed label{display:block;color:var(--muted);font-size:16px;margin-bottom:6px}
-.go1{display:grid;grid-template-columns:1fr auto;gap:8px}
+.typed label:not(.sr){display:block;color:var(--muted);font-size:16px;margin-bottom:6px}
 .dkBtn{background:var(--ink);color:var(--white);padding-inline:22px}
 .inp{width:100%;min-height:50px;padding:10px 12px;font-size:18px;border-radius:10px;border:1px solid #748378;background:var(--white)}
 .inp:focus{outline:0;border-color:#304c23;box-shadow:0 0 0 3px #d0ec89}
@@ -426,7 +420,7 @@ p+.legal{margin-top:20px}
 .bar .btn{min-height:50px;font-size:16px;padding:8px}
 .alert{border:1.5px solid var(--weak);border-radius:14px;padding:15px 16px}
 .alert strong{color:var(--weak)}
-.log{padding:20px;font-size:14px}
+.log{padding:20px;font-size:14px;overflow-wrap:anywhere}
 
 @media(max-width:374px){.callTop span{display:none}.callTop::after{content:'Call'}.ctas,.close .ctas{grid-template-columns:1fr}}
 @media(min-width:620px){
@@ -496,21 +490,6 @@ p+.legal{margin-top:20px}
 .visitLabel{display:flex;gap:6px;align-items:center;color:#455f25;text-transform:uppercase;font-size:11.5px;font-weight:700;letter-spacing:1.2px;margin-bottom:12px}
 #optionsTitle{font-weight:700;letter-spacing:-.045em;line-height:1.06;font-size:clamp(31px,8.5vw,43px)}
 .quote .head p{font-size:16px;line-height:1.4;margin-top:10px}
-.visitSummary{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.visitSummary .blank{min-height:44px;padding:7px 12px;margin:0;letter-spacing:-.02em;font-size:16px;font-weight:700;overflow-wrap:anywhere}
-#visitEdit{margin-left:auto;min-height:44px;min-width:44px;padding:0;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.quote .tray{margin-top:14px;border-radius:18px;padding:16px 15px}
-#trayIssue legend{font-weight:700;letter-spacing:-.025em;font-size:19px}
-#trayIssue legend span{font-size:13px;letter-spacing:0;line-height:29px}
-#trayIssue .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:14px}
-#trayIssue .chip{font-size:14px;letter-spacing:-.025em;text-align:center;padding-inline:4px;min-width:0}
-#trayIssue .chip:has(:checked)::before{content:'✓';margin-right:5px;color:var(--lime);font-weight:700}
-#sendNow{border-radius:11px;font-weight:700;font-size:19px;margin-top:18px}
-.visitNote{font-size:13px;line-height:1.4;margin:10px 0 0;color:var(--muted);text-align:center}
-@media(max-width:374px){
- .visitSummary{gap:5px}.visitSummary .blank{font-size:14px;padding-inline:8px}
- #trayIssue legend{font-size:16px}#trayIssue legend span{font-size:12px;line-height:25px}
-}
 @media(max-width:1059px){
  .topRow:has(.optTop){gap:5px}
  .topRow:has(.optTop) .callTop{padding:0;min-width:42px;background:none;color:#fff;justify-content:center}
@@ -520,7 +499,41 @@ p+.legal{margin-top:20px}
  .topRow:has(.optTop) .brand{min-width:0}
  .topRow:has(.optTop) .brand img{height:auto}
 }
-@media(min-width:700px){
- #trayIssue .chip{font-size:16px;min-height:50px}
+
+.quoteGrid{display:grid;gap:14px}
+.quote .tray{margin:0;border-radius:17px;padding:16px;box-shadow:0 3px 14px #26331c0e}
+.quote .tray legend{font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.25}
+.quote .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quote .chip{font-size:14px;padding:8px 4px;line-height:1.2;text-align:center;min-width:0;letter-spacing:-.02em}
+.quote .years{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quote .years button{font-size:16px}
+#trayModel .chip{flex-direction:column;gap:3px;font-size:16px;padding:9px 3px}
+#trayModel .chip:last-child{grid-column:1/-1;font-size:15px}
+#trayModel img{height:33px;width:90px}
+#trayModel small{font-size:12px;font-weight:500;color:var(--muted)}
+#trayModel .chip:has(:checked) small{color:var(--mist)}
+#trayModel .chip:has(:checked)::after{content:'✓';position:absolute;right:7px;top:5px;color:var(--lime);font-weight:700}
+#trayIssue .multiHint{font-size:14px;color:var(--muted);padding-top:5px;line-height:1.35}
+#trayIssue .chip{justify-content:flex-start;text-align:left;gap:7px;padding:8px}
+#trayIssue .chip::before{content:'';flex:none;width:17px;height:17px;border:1.5px solid #81917b;border-radius:5px;display:grid;place-items:center;line-height:1}
+#trayIssue .chip:has(:checked)::before{content:'✓';background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:700}
+.visitSend{grid-column:1/-1;text-align:center}
+#sendNow{border-radius:11px;font-weight:700;font-size:19px;max-width:520px;min-height:56px}
+.visitNote{font-size:13px;line-height:1.4;margin-top:9px;color:var(--muted)}
+@media(max-width:370px){
+ .quote .tray{padding:12px}
+ .quote .chips{gap:6px}
+ .quote .chip{font-size:13px}
+ #trayIssue .chip{padding-inline:5px;gap:4px}
+ #trayModel .chip:has(:checked)::after{top:3px;right:4px}
+}
+@media(min-width:760px){
+ .quote .shell{max-width:1020px}
+ .quoteGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
  .quote .head p{font-size:18px}
+ .quote .tray{padding:20px}
+ .quote .chip{font-size:15px}
+ .quote .years{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #trayYear .chip{min-height:58px}
+ #trayCity .chip{min-height:70px}
 }

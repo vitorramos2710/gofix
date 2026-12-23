@@ -221,8 +221,7 @@ $$('.warn summary').forEach(s => s.addEventListener('click', () => { const w = s
 /* ---------- quote form ---------- */
 const form = $('#leadForm')
 if (form) {
-  const year = $('#fYear'), city = $('#fCity'), model = $('#model'), tray = k => $('#tray' + k), pick = k => $('#pick' + k)
-  const steps = ['Year', 'Model', 'City', 'Issue']
+  const year = $('#fYear'), city = $('#fCity'), model = $('#model'), tray = k => $('#tray' + k)
   const CITY = /^(?:\d{5}|(?=.*\p{L}.*\p{L})[\p{L}\p{M} .'’,-]+(?: \d{5})?)$/u
   let three = false
   let started = false
@@ -240,46 +239,14 @@ if (form) {
 
   // Model years for the US vehicles on the price list.
   const firstYear = { 'Prius C': 2012, 'Prius V': 2012, 'Lexus CT 200h': 2011 }
-  const models = $$('[name=vehicle]', form)
-  const fits = value => !yearOk() || +year.value >= (firstYear[value] || 2005)
-  const customFits = () => {
+  function minYear() {
+    if (!isOther()) return firstYear[vehicle()?.value] || 2005
     const typed = model.value.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^toyota/, '')
-    if (typed === 'priusc' || typed === 'priusv') return fits('Prius C')
-    if (/^(lexus)?ct200h$/.test(typed)) return fits('Lexus CT 200h')
-    return true
+    if (/^prius[cv]$/.test(typed)) return 2012
+    if (/^(lexus)?ct200h$/.test(typed)) return 2011
+    return 2005
   }
-  const syncModels = () => {
-    for (const r of models) {
-      r.disabled = !fits(r.value)
-      r.closest('.chip').hidden = r.disabled
-      if (r.disabled) r.checked = false
-    }
-  }
-  const done = {
-    Year: yearOk,
-    Model: () => !!vehicle() && fits(vehicle().value) && (!isOther() || (/\p{L}/u.test(model.value) && customFits())),
-    City: () => CITY.test(city.value.trim())
-  }
-  const nextStep = () => ['Year', 'Model', 'City'].find(k => !done[k]()) || 'Issue'
-  const open = k => {
-    for (const s of steps) {
-      tray(s).hidden = s !== k
-      if (s !== 'Issue') pick(s).setAttribute('aria-expanded', String(s === k))
-    }
-    $('#visitEdit').hidden = k !== 'Issue'
-  }
-  const advance = () => {
-    refresh()
-    const next = nextStep()
-    open(next)
-    tray(next).focus({ preventScroll: true })
-  }
-  $('#visitEdit').onclick = () => { open('Year'); tray('Year').focus({ preventScroll: true }) }
-  const blank = (k, text, empty) => {
-    const t = $('.t', pick(k))
-    if (t.textContent !== (text || empty)) t.textContent = text || empty
-    pick(k).classList.toggle('full', !!text)
-  }
+  const fits = () => !yearOk() || Number(year.value) >= minYear()
 
   function buildMessage() {
     const v = vehicle(), sy = symptoms(), diag = sy.includes('Diagnostic only')
@@ -296,56 +263,45 @@ if (form) {
   }
   function refresh() {
     if (!yearOk()) year.value = ''
-    syncModels()
     const v = vehicle()
-    $('#visitCar').textContent = v && !isOther() ? v.closest('.chip').textContent : 'hybrid'
+    $('#visitCar').textContent = v && !isOther() ? v.closest('.chip').querySelector('span').textContent : 'hybrid'
     $('#other').hidden = !isOther()
-    blank('Year', yearOk() && year.value, 'year')
-    blank('Model', isOther() ? model.value.trim() || 'other hybrid' : v ? v.closest('.chip').textContent : '', 'model')
-    blank('City', city.value.trim(), 'city or ZIP')
     $$('[data-year]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === year.value)))
-    $$('[data-city-pick]', form).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cityPick === city.value.trim())))
+    $$('[data-city-pick]', form).forEach(b => b.setAttribute('aria-pressed', String(slug(b.dataset.cityPick) === slug(city.value.trim()))))
+    const mismatch = !fits()
+    $('#errYear').textContent = mismatch ? 'For this model, choose ' + minYear() + '–2015 or change the model.' : 'Choose your model year.'
+    $('#errYear').hidden = !mismatch
+    if (vehicle()) $('#errVehicle').hidden = true
+    if (!isOther() || /\p{L}/u.test(model.value)) $('#errModel').hidden = true
+    if (CITY.test(city.value.trim())) $('#errCity').hidden = true
   }
-  function validate(only) {
-    const bad = only || steps.find(k => k !== 'Issue' && !done[k]())
-    $('#errYear').hidden = bad !== 'Year'
-    $('#errVehicle').hidden = bad !== 'Model' || isOther()
-    $('#errModel').textContent = customFits() ? 'Enter your model.' : 'Check the year for this model.'
-    $('#errModel').hidden = bad !== 'Model' || !isOther()
-    $('#errCity').hidden = bad !== 'City'
-    for (const k of Object.keys(done)) pick(k).classList.toggle('bad', k === bad)
-    if (bad) { open(bad); tray(bad).scrollIntoView({ block: 'center', behavior: motion.matches ? 'auto' : 'smooth' }); tray(bad).focus({ preventScroll: true }) }
-    return !bad
+  function validate() {
+    const checks = [
+      ['Model', 'errVehicle', !!vehicle()],
+      ['Model', 'errModel', !isOther() || /\p{L}/u.test(model.value)],
+      ['Year', 'errYear', yearOk() && fits()],
+      ['City', 'errCity', CITY.test(city.value.trim())]
+    ]
+    for (const [, id, ok] of checks) $('#' + id).hidden = ok
+    const bad = checks.find(([, , ok]) => !ok)
+    if (!bad) return true
+    const target = tray(bad[0])
+    target.scrollIntoView({ block: 'center', behavior: motion.matches ? 'auto' : 'smooth' })
+    target.focus({ preventScroll: true })
+    return false
   }
-  const begin = () => { if (!started) { started = true; track('form_start', { lead_type: 'hybrid_battery' }) } }
-  /* Any new answer clears the last mistake. */
-  const answer = () => {
-    begin()
-    $$('.err', form).forEach(e => { e.hidden = true })
-    $$('.bad', form).forEach(e => e.classList.remove('bad'))
+  function answer() {
+    if (!started) { started = true; track('form_start', { lead_type: 'hybrid_battery' }) }
     refresh()
   }
   form.addEventListener('input', answer)
-  steps.forEach(k => {
-    if (k === 'Issue') return
-    pick(k).onclick = () => { open(k); tray(k).focus({ preventScroll: true }) }
-    const next = () => {
-      if (!done[k]()) return validate(k)
-      advance()
+  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer() } })
+  $$('[data-city-pick]', form).forEach(b => {
+    b.onclick = () => {
+      city.value = b.dataset.cityPick
+      city.dispatchEvent(new Event('input', { bubbles: true }))
     }
-    $$('[data-next]', tray(k)).forEach(b => { b.onclick = next })
-    tray(k).addEventListener('keydown', e => {
-      if (e.key === 'Escape') { open(nextStep()); pick(k).focus() }
-      if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next() }
-    })
-    /* A tap on a model is a final answer. Arrow keys only move through the list. */
-    tray(k).addEventListener('click', e => {
-      if (e.target.name !== 'vehicle' || !e.detail) return
-      if (isOther()) { refresh(); model.focus() } else advance()
-    })
   })
-  $$('[data-year]', form).forEach(b => { b.onclick = () => { year.value = b.dataset.year; answer(); advance() } })
-  $$('[data-city-pick]', form).forEach(b => { b.onclick = () => { city.value = b.dataset.cityPick; city.dispatchEvent(new Event('input', { bubbles: true })); advance() } })
   form.addEventListener('submit', e => {
     e.preventDefault()
     refresh()
@@ -361,10 +317,8 @@ if (form) {
   $$('[data-model]').filter(a => a !== form).forEach(a => a.addEventListener('click', () => {
     const r = $$('[name=vehicle]', form).find(r => r.value === a.dataset.model)
     if (!r) return
-    if (!fits(r.value)) year.value = ''
     r.checked = true
     refresh()
-    open(nextStep())
     track('select_price_model', { model: r.value })
   }))
   $$('[data-symptom]').forEach(a => a.addEventListener('click', () => {
@@ -372,10 +326,8 @@ if (form) {
     if (c) { c.checked = true; refresh() }
   }))
   $$('[data-three]').forEach(a => a.addEventListener('click', () => { three = true; refresh() }))
-  const restore = () => { refresh(); open(nextStep()) }
-  addEventListener('pageshow', restore)
-  addEventListener('gofix:next', restore)
-  restore()
+  addEventListener('pageshow', refresh)
+  refresh()
 
   /* Home headline follows a service city typed into the form. */
   const place = $('#place'), lookup = $('#areaNames')
@@ -438,7 +390,6 @@ if (map && regions) {
         city.value = name
         track('map_city_select', { region: active })
         city.dispatchEvent(new Event('input', { bubbles: true }))
-        dispatchEvent(new Event('gofix:next'))
         $('#options').scrollIntoView({ behavior: motion.matches ? 'auto' : 'smooth' })
       }
       chips.append(b)
