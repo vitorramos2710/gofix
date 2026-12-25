@@ -14,6 +14,27 @@ const PRIVATE = !!navigator.globalPrivacyControl
    None of these events proves a text was sent or a call was answered.
    Add ?gofix_debug=1 to any page to list events on screen without sending them.
    Paste a Google Ads label ('AW-17973103075/XXXX') below only after creating that action. */
+// Only contact Google Maps when the visitor chooses to open it.
+const loadCoverage = $('#loadCoverage')
+if (loadCoverage) {
+  loadCoverage.hidden = false
+  loadCoverage.addEventListener('click', () => {
+    const box = $('#coverageMap')
+    if (!box.firstElementChild) {
+      const map = document.createElement('iframe')
+      map.title = 'GoFix Today mobile service area on Google Maps'
+      map.style.cssText = 'width:100%;height:340px;border:0;border-radius:16px;margin-top:14px'
+      map.allowFullscreen = true
+      map.referrerPolicy = 'strict-origin-when-cross-origin'
+      map.src = box.dataset.src
+      box.append(map)
+    }
+    box.hidden = !box.hidden
+    loadCoverage.setAttribute('aria-expanded', String(!box.hidden))
+    loadCoverage.textContent = box.hidden ? 'Show Google Map' : 'Hide Google Map'
+    if (!box.hidden) track('coverage_map_open')
+  })
+}
 const CONVERSIONS = { quiz_complete: '', message_click: '', call_click: '' }
 
 function record(kind, name, detail) {
@@ -37,7 +58,7 @@ function track(name, data) {
   record('event', name, data);
   if (TEST_MODE || !LIVE || PRIVATE) return;
   if (!navigator.globalPrivacyControl && typeof window.clarity === 'function' &&
-      ['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error'].includes(name)) {
+      ['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error','quiz_model_view','quiz_city_view','quiz_issue_view','review_profile_click'].includes(name)) {
     try { window.clarity('event', name); } catch (_) {}
   }
   if (name === 'quiz_error' || typeof window.gtag !== 'function') return;
@@ -92,6 +113,7 @@ document.addEventListener('click', e => {
   if (!a) return
   const href = a.getAttribute('href') || '', placement = a.dataset.place || ''
   const name = href.startsWith('sms:') ? 'message_click' : href.startsWith('tel:') ? 'call_click' : href.startsWith('https://wa.me') ? 'whatsapp_click' : ''
+  if (a.hasAttribute('data-reviews')) track('review_profile_click')
   if (!name) return
   if (TEST_MODE) e.preventDefault()
   track(name, { placement })
@@ -300,12 +322,17 @@ if (form) {
   }
 
   // Keep completed answers editable. Only the current question is shown.
+  const seenPanels = new Set()
   function show(k, focus = true) {
     for (const name of steps) {
       tray(name).hidden = name !== k
       pick(name).setAttribute('aria-expanded', String(name === k))
     }
     if (!k || !focus) return
+    if (k !== 'Year' && !seenPanels.has(k)) {
+      seenPanels.add(k)
+      track('quiz_' + k.toLowerCase() + '_view')
+    }
     const panel = tray(k)
     panel.focus({ preventScroll: true })
     const rect = panel.getBoundingClientRect()

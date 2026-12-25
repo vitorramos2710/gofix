@@ -36,7 +36,7 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,30)
+ assert.equal(paths.length,32)
  assert.equal(new Set(paths).size,paths.length)
  assert.ok(fs.readFileSync('templates/home.html','utf8').includes('<!--service-lookup-->'))
  for (const p of ['/','/hybrid-battery-replacement-cost/','/p0a80/','/es/bateria-hibrida/','/jobs/','/check-hybrid-system-prius/']) assert.ok(paths.includes(p))
@@ -165,4 +165,31 @@ test('all ten featured jobs are visible in county lists without expanding a menu
  assert.match(groups[1],/^Los Angeles County/)
  assert.deepEqual(groups.map(g=>g.match(/class="localCase"/g).length),[4,6])
  assert.equal(new Set([...work.matchAll(/href="(\/jobs\/[^"]+)"/g)].map(m=>m[1])).size,10)
+})
+
+test('local service pages have distinct canonical URLs, FAQs and the quiz open on year',()=>{
+ const site='https://gofixtoday.com'
+ for(const route of ['/service-areas/orange-county.html','/prius-v-battery-replacement/']){
+  const html=fs.readFileSync(route.slice(1)+(route.endsWith('/')?'index.html':''),'utf8')
+  assert.ok(html.includes('rel="canonical" href="'+site+route+'"'))
+  const graph=JSON.parse(html.split('application/ld+json">')[1].split('</script>')[0])['@graph']
+  assert.equal(graph.find(x=>x['@type']==='WebPage').url,site+route)
+  for(const q of graph.find(x=>x['@type']==='FAQPage').mainEntity)
+   assert.ok(html.includes('<summary>'+q.name+'</summary><p>'+q.acceptedAnswer.text+'</p>'))
+  assert.equal(html.match(/<h1>/g).length,1)
+  assert.match(html,/id="trayYear" class="tray" tabindex="-1">/)
+  assert.equal(html.match(/data-year="/g).length,11)
+  assert.ok(fs.readFileSync('templates/home.html','utf8').includes('href="'+route+'"'))
+ }
+})
+
+test('booking defaults match the page and never infer a city from the county',()=>{
+ const wagon=fs.readFileSync('prius-v-battery-replacement/index.html','utf8')
+ const county=fs.readFileSync('service-areas/orange-county.html','utf8')
+ assert.match(wagon,/value="Prius V" aria-describedby="errVehicle" checked/)
+ assert.doesNotMatch(wagon,/value="Prius C" aria-describedby="errVehicle" checked/)
+ assert.match(county,/id="fCity"[^>]+value=""/)
+ assert.doesNotMatch(county,/data-city="/)
+ const profile=require('../vercel.json').redirects.find(x=>x.source==='/review')
+ assert.ok(fs.readFileSync('templates/home.html','utf8').includes('href="'+profile.destination+'"'))
 })

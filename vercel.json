@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/review",
+      "destination": "https://maps.google.com/?cid=10814588617351244970",
+      "permanent": false
+    },
+    {
       "source": "/:path(.*)",
       "has": [
         {
