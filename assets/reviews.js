@@ -1,6 +1,9 @@
 /* Google reviews, live. Reads the rating, the count and the 4 and 5 star reviews of the GoFix Google profile from a small feed
    (refreshed from Google every hour) and draws them. Nothing shows if the feed is down or there are no reviews yet. */
 (function () {
+  // Keep the direct Google link until the owner approves the spread of dates.
+  var showReviewCards = false
+  if (!showReviewCards) return
   var box = document.querySelector('[data-gofix-reviews]'), badges = document.querySelectorAll('[data-gofix-rating]')
   if (!box && !badges.length) return
   var feed = (box || badges[0]).getAttribute('data-feed'), profile = (box || badges[0]).getAttribute('data-profile')
@@ -36,7 +39,7 @@
     setInterval(function () { if (seen && !down && !document.hidden && Date.now() > until) go(t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 ? 0 : Math.round(t.scrollLeft / step() + 1) * step()) }, 3000)
   }
   fetch(feed).then(function (r) { return r.ok ? r.json() : null }).then(function (d) {
-    if (!d || !d.count || !d.rating) return
+    if (!d || !(Number(d.count) >= 30) || !d.rating) return
     var rating = Number(d.rating).toFixed(1), pct = Math.round(d.rating / 5 * 100), n = d.count + (d.count === 1 ? ' review' : ' reviews')
     badges.forEach(function (b) {
       b.innerHTML = '<span class="gr-pct" style="--p:' + pct + '%" aria-hidden="true">★★★★★</span><b>' + rating + '</b><span>' + n + ' on Google</span>'
@@ -57,3 +60,4 @@
     slide(box.querySelector('.gr-g'))
   }).catch(function () {})
 })()
+
