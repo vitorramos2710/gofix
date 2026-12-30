@@ -20,11 +20,27 @@ test('one GoFix Clarity tag, no previews, debug or GPC',()=>{
 test('Clarity receives event names only, never the quiz details',()=>{
   const {ctx,hits}=run()
   vm.runInNewContext('function track(name, data) {'+js.split('function track(name, data) {')[1].split('function convert(')[0],ctx)
-  const names=['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error']
+  const names=['form_start','quiz_complete','message_click','call_click','review_profile_click','map_city_select','quiz_error']
   for(const name of [...names,'unknown']) ctx.track(name,{city:'Private'})
   assert.deepEqual(Array.from(ctx.window.clarity.q, args=>Array.from(args)),names.map(n=>['event',n]))
   assert.ok(!hits.some(h=>h[1]==='conversion'||h[1]==='quiz_error'))
   assert.match(html,/id="leadForm" data-clarity-mask="true"/)
   assert.doesNotMatch(js,/sendBtn\.setAttribute\('href'/)
   assert.match(js,/var href = smsHref\(buildMessage\(\)\)/)
+})
+test('contact links use active channels across public pages',()=>{
+  const fs = require('node:fs')
+  const pages = fs.readdirSync('.', { recursive:true }).filter(p => p.endsWith('.html') && !p.includes('node_modules'))
+  assert.ok(pages.includes('templates/home.html'))
+  for(const path of pages) assert.doesNotMatch(fs.readFileSync(path,'utf8'),/whatsapp|wa\.me\//i,path)
+  assert.match(html,/href="sms:/)
+  assert.match(html,/href="tel:/)
+  assert.doesNotMatch(js,/whatsapp_click/)
+})
+test('diagnostic keeps all three examples and booking without a canvas',()=>{
+  const page=require('node:fs').readFileSync('hybrid-battery-diagnostic/index.html','utf8')
+  assert.equal((page.match(/of 28 weak in this example/g)||[]).length,3)
+  assert.doesNotMatch(page,/<canvas/)
+  assert.match(page,/id="leadForm"/)
+  assert.match(page,/href="#options"/)
 })
