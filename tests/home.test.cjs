@@ -36,7 +36,7 @@ test('root resolves through Vercel and all public assets exist',()=>{
  assert.ok(!fs.existsSync('index.html'))
  const sitemap=fs.readFileSync('sitemap.xml','utf8')
  const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
- assert.equal(paths.length,32)
+ assert.equal(paths.length,33)
  assert.equal(new Set(paths).size,paths.length)
  assert.ok(fs.readFileSync('templates/home.html','utf8').includes('<!--service-lookup-->'))
  for (const p of ['/','/hybrid-battery-replacement-cost/','/p0a80/','/es/bateria-hibrida/','/jobs/','/check-hybrid-system-prius/']) assert.ok(paths.includes(p))

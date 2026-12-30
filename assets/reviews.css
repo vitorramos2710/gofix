@@ -1,0 +1,12 @@
+.rvSec[hidden],.heroRating[hidden]{display:none}
+.heroRating{display:inline-flex;align-items:center;gap:8px;margin-top:6px;min-height:44px;color:var(--mist);font-size:14px;text-decoration:none}
+.heroRating svg{width:16px;height:16px;flex:none}
+.heroRating:is(:hover,:focus-visible){color:var(--lime);text-decoration:underline;text-underline-offset:4px}
+.gfQuotes{display:grid;gap:18px;margin:24px 0 16px}
+.gfQuotes figure{margin:0;padding:24px;display:flex;flex-direction:column;align-items:start;background:white;color:var(--ink);border-radius:16px;border:1px solid var(--line);min-width:0}
+.gfQuotes span{letter-spacing:2px;color:#966500}
+.gfQuotes blockquote{margin:16px 0 0;line-height:1.5;font-size:18px;overflow-wrap:anywhere;white-space:pre-line}
+.gfQuotes blockquote:not(.expanded){display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.gfQuotes button{min-height:44px;font-size:15px;color:var(--leaf);text-decoration:underline}
+.gfQuotes figcaption{margin-top:auto;padding-top:22px;font-weight:600;overflow-wrap:anywhere;max-width:100%}
+@media(min-width:850px){.gfQuotes{grid-template-columns:repeat(3,minmax(0,1fr))}}

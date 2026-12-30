@@ -553,3 +553,35 @@ p+.legal{margin-top:20px}
  #trayModel .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
  #trayCity .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Local service pages and job reports */
+.heroGrid h1, .answer h2, .prose h2, .head h2 { text-wrap: balance }
+.heroGrid .lede, .answer .big, .steps p { text-wrap: pretty }
+.heroGrid h1 .lime { white-space: normal }
+.wide .drop div { max-height: calc(100dvh - 96px); overflow-y: auto }
+.wide .drop a[href="/prius-battery-replacement/"] { border-top: 1px solid var(--line-d); border-radius: 0 }
+.cityList { grid-template-columns: repeat(auto-fill,minmax(min(100%,210px),1fr)); column-gap: 28px }
+.cityList > * { min-height: 54px }
+.cityList > a { justify-content: space-between; text-decoration: none }
+.cityList > a::after { content: '→'; font-weight: 400; margin-right: 6px }
+.cityList > a:hover { text-decoration: underline; text-underline-offset: 4px }
+.cityList .cityJob { justify-content: space-between; gap: 8px }
+.cityJob a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; font-size: 14px; text-decoration: none; background: linear-gradient(var(--sage),var(--sage)) center/100% 70% no-repeat; border-radius: 12px }
+.cityJob a:is(:hover,:focus-visible) { color: var(--ink); background-image: linear-gradient(var(--lime),var(--lime)) }
+.answer .facts, .cols > .facts { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums }
+.facts > div { align-items: baseline; padding-block: 15px }
+.facts dt { font-size: 15px }
+.facts dd { min-width: 0; text-wrap: pretty }
+@media (max-width: 540px) {
+  .heroGrid:has(.heroRating) { gap: 16px }
+  .heroGrid .jobShot img { aspect-ratio: 1/1 }
+  .facts > div { grid-template-columns: minmax(88px,31%) 1fr; gap: 12px }
+  .facts dd { font-size: 16px }
+  .cityList { grid-template-columns: 1fr }
+  .county + .county { margin-top: 44px }
+}
+@media (min-width: 900px) {
+  .sec.dark .shell > .steps:not(.stepsRow):has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3,1fr); gap: 36px }
+  .sec.dark .shell > .steps:not(.stepsRow):has(> li:nth-child(3):last-child) li { padding: 52px 0 0 }
+  .sec.dark .shell > .steps:not(.stepsRow):has(> li:nth-child(3):last-child) li:not(:last-child)::after { inset: 13px -24px auto 46px; height: 1px; width: auto }
+}
