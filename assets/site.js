@@ -58,7 +58,7 @@ function track(name, data) {
   record('event', name, data);
   if (TEST_MODE || !LIVE || PRIVATE) return;
   if (!navigator.globalPrivacyControl && typeof window.clarity === 'function' &&
-      ['form_start','quiz_complete','message_click','call_click','whatsapp_click','map_city_select','quiz_error','quiz_model_view','quiz_city_view','quiz_issue_view','review_profile_click'].includes(name)) {
+      ['form_start','quiz_complete','message_click','call_click','map_city_select','quiz_error','quiz_model_view','quiz_city_view','quiz_issue_view','review_profile_click'].includes(name)) {
     try { window.clarity('event', name); } catch (_) {}
   }
   if (name === 'quiz_error' || typeof window.gtag !== 'function') return;
@@ -112,7 +112,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a')
   if (!a) return
   const href = a.getAttribute('href') || '', placement = a.dataset.place || ''
-  const name = href.startsWith('sms:') ? 'message_click' : href.startsWith('tel:') ? 'call_click' : href.startsWith('https://wa.me') ? 'whatsapp_click' : ''
+  const name = href.startsWith('sms:') ? 'message_click' : href.startsWith('tel:') ? 'call_click' : ''
   if (a.hasAttribute('data-reviews')) track('review_profile_click')
   if (!name) return
   if (TEST_MODE) e.preventDefault()
@@ -166,73 +166,6 @@ $$('.lab').forEach(lab => {
   })
   draw()
   new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { lab.classList.add('scan'); ob.disconnect() } }, { threshold: .4 }).observe(lab)
-})
-
-/* ---------- diagnostic display: a warning, the code, then 28 modules under load ---------- */
-const FONT = { A: '7E1111117E', B: '7F49494936', C: '3E41414122', D: '7F4141221C', E: '7F49494941', F: '7F09090901', G: '3E4149497A', H: '7F0808087F', I: '00417F4100', K: '7F08142241', L: '7F40404040', M: '7F020C027F', N: '7F0408107F', O: '3E4141413E', P: '7F09090906', R: '7F09192946', S: '4649494931', T: '01017F0101', U: '3F4040403F', V: '1F2040201F', W: '3F4038403F', Y: '0708700807', 0: '3E5149453E', 1: '00427F4000', 2: '4261514946', 3: '2141454B31', 4: '1814127F10', 5: '2745454539', 6: '3C4A494930', 7: '0171090503', 8: '3649494936', 9: '064949291E' }
-$$('.scan').forEach(scan => {
-  const tabs = $$('[role=tab]', scan), panes = $$('[role=tabpanel]', scan), glass = $('.glass', scan), steps = $$('.scanSteps li', scan)
-  const screen = $('canvas', glass), ink = screen.getContext('2d'), COLS = 83, ROWS = 31
-  const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x) }
-  const lamps = on => { $$('.lamp', glass).forEach(l => l.classList.toggle('on', on.some(k => l.classList.contains(k)))) }
-  let now = 0, frame = 0, seen = false
-  const dot = (x, y, color) => { ink.fillStyle = color; ink.fillRect(x * 4, y * 4, 3, 3) }
-  function clear() {
-    ink.clearRect(0, 0, screen.width, screen.height)
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) dot(x, y, '#9fe8d012')
-  }
-  function write(line, top) {
-    const left = Math.round((COLS - line.length * 6 + 1) / 2);
-    [...line].forEach((ch, c) => {
-      const glyph = FONT[ch]
-      for (let x = 0; glyph && x < 5; x++) for (let y = 0; y < 7; y++) if (parseInt(glyph.substr(x * 2, 2), 16) >> y & 1) dot(left + c * 6 + x, top + y, '#b4ffe6')
-    })
-  }
-  /* One two-dot bar per module. Healthy ones dip a little under load, weak ones drop and turn orange. */
-  function bars(weak, load, grown) {
-    for (let i = 0; i < 28; i++) {
-      const bad = weak.includes(i + 1), jitter = (i * 7 % 5) / 4
-      const sag = bad ? 10 + i * 3 % 4 : 2 + jitter
-      const height = Math.round((21 - sag * ease(load * 1.6 - i / 47)) * ease(grown * 2 - i / 28))
-      for (let y = 0; y < height; y++) for (let x = 0; x < 2; x++) dot(i * 3 + x, ROWS - 1 - y, bad && load * 1.6 - i / 47 > .5 ? '#ff9c45' : '#8fe9cd')
-    }
-  }
-  const step = n => steps.forEach((s, i) => s.classList.toggle('on', i <= n))
-  function draw(ms, d) {
-    clear()
-    if (ms < 1300) { step(-1); write('CHECK HYBRID', 7); write('SYSTEM', 17) }
-    else if (ms < 2900) {
-      step(0); const p = (ms - 1300) / 900
-      write(p < 1 ? 'READING CODES' : d.code, 7)
-      for (let x = 0; x < 61 * Math.min(1, p); x++) for (let y = 0; y < 3; y++) dot(11 + x, 20 + y, '#8fe9cd')
-    } else if (ms < 5700) { step(1); write('LOAD TEST', 0); bars(d.weak, (ms - 3900) / 1500, (ms - 2900) / 800) }
-    else { step(2); write(d.say, 0); bars(d.weak, 9, 9) }
-  }
-  function run(from) {
-    const t = tabs[now].dataset, d = { code: t.code, say: t.say, weak: t.weak.split(',').map(Number) }
-    cancelAnimationFrame(frame); lamps(['tri', 'ready', 'eng'])
-    if (motion.matches) return draw(9999, d)
-    const start = performance.now() - from
-    const tick = time => { const ms = Math.max(from, time - start); draw(ms, d); if (ms < 5800) frame = requestAnimationFrame(tick) }
-    tick(start + from)
-  }
-  function pick(i, focus) {
-    now = i
-    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; panes[j].hidden = i !== j })
-    if (focus) tabs[i].focus()
-    run(1300)
-  }
-  tabs.forEach((t, i) => {
-    t.onclick = () => { pick(i); track('diagnostic_example', { result: t.textContent }) }
-    t.onkeydown = e => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
-      if (to === undefined) return
-      e.preventDefault(); pick((to + tabs.length) % tabs.length, true)
-    }
-  })
-  panes.forEach((p, i) => { p.hidden = i > 0 }); tabs.forEach((t, i) => { t.tabIndex = i ? -1 : 0 })
-  clear(); write('CHECK HYBRID', 7); write('SYSTEM', 17); lamps(['tri', 'ready', 'eng'])
-  new IntersectionObserver((en, ob) => { if (en[0].isIntersecting && !seen) { seen = true; ob.disconnect(); run(0) } }, { threshold: .7 }).observe(glass)
 })
 
 /* ---------- warning guide: open the one a link points to ---------- */
