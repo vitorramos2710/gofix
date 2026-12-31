@@ -58,7 +58,7 @@ function track(name, data) {
   record('event', name, data);
   if (TEST_MODE || !LIVE || PRIVATE) return;
   if (!navigator.globalPrivacyControl && typeof window.clarity === 'function' &&
-      ['form_start','quiz_complete','message_click','call_click','map_city_select','quiz_error','quiz_model_view','quiz_city_view','quiz_issue_view','review_profile_click'].includes(name)) {
+      ['form_start','quiz_complete','message_click','call_click','map_city_select','quiz_error','quiz_model_view','quiz_city_view','quiz_issue_view','review_profile_click','local_price_open','local_case_click','booking_cta_click'].includes(name)) {
     try { window.clarity('event', name); } catch (_) {}
   }
   if (name === 'quiz_error' || typeof window.gtag !== 'function') return;
@@ -104,6 +104,10 @@ const quoteRef = (() => {
   return id.replace('GF-', 'GF-' + code + '-')
 })()
 
+// Only public page context, never a visitor's typed city, ZIP or message.
+$$('.localRates').forEach(panel => panel.addEventListener('toggle', () => {
+  if (panel.open) track('local_price_open')
+}))
 const safeDecode = s => { try { return decodeURIComponent(s) } catch (_) { return s } }
 const smsHref = body => 'sms:+16574782947?&body=' + encodeURIComponent(body.includes('Ref: ') ? body : body + '\nRef: ' + quoteRef)
 $$('a[href^="sms:"]').forEach(a => { a.href = smsHref(safeDecode(a.getAttribute('href').split('body=')[1] || 'Hi GoFix!')) })
@@ -113,6 +117,8 @@ document.addEventListener('click', e => {
   if (!a) return
   const href = a.getAttribute('href') || '', placement = a.dataset.place || ''
   const name = href.startsWith('sms:') ? 'message_click' : href.startsWith('tel:') ? 'call_click' : ''
+  if (href.endsWith('#options')) track('booking_cta_click', { placement: placement || (a.closest('.hero') ? 'hero' : 'page') })
+  if (placement === 'local_case') track('local_case_click')
   if (a.hasAttribute('data-reviews')) track('review_profile_click')
   if (!name) return
   if (TEST_MODE) e.preventDefault()
