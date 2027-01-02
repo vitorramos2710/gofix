@@ -585,3 +585,11 @@ p+.legal{margin-top:20px}
   .sec.dark .shell > .steps:not(.stepsRow):has(> li:nth-child(3):last-child) li { padding: 52px 0 0 }
   .sec.dark .shell > .steps:not(.stepsRow):has(> li:nth-child(3):last-child) li:not(:last-child)::after { inset: 13px -24px auto 46px; height: 1px; width: auto }
 }
+
+.routeNote{padding:clamp(24px,4vw,48px);background:var(--ink3);border-radius:22px;border:1px solid var(--line-d)}
+.routeNote h2{margin:24px 0 12px}
+.routeNote .link{color:var(--lime);margin-top:24px}
+.gridJobs .caseLink{display:flex;flex-direction:column;justify-content:space-between;min-height:175px;background:var(--ink3)}
+.gridJobs .caseLink b{padding:18px 12px;font-size:14px;color:var(--lime)}
+.gridJobs .caseLink span{position:static;background:none;padding-top:20px}
+.caseLink:hover b{text-decoration:underline}

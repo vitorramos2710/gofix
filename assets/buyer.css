@@ -1,0 +1,12 @@
+.buyer .price{font-size:24px;font-weight:600;margin:24px 0 4px}
+.buyer #options{background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,38px);border-radius:22px}
+.buyer #options img{margin:0 0 16px auto}
+.buyer #options h2{font-size:clamp(28px,3vw,36px)}
+.buyer [hidden]{display:none!important}
+.buyer label,.buyer small{display:block;margin-top:14px;font-size:15px;font-weight:600}
+.buyer input{display:block;margin-top:5px;width:100%;font:400 16px var(--font);color:var(--ink);background:white;border:1px solid #bdc5b8;border-radius:10px;padding:13px}
+.buyer button{width:100%;margin-top:20px}
+.buyer small{font-weight:400;color:var(--muted)}
+.buyerFAQ details{border-bottom:1px solid var(--line);padding:18px 0}
+.buyerFAQ summary{cursor:pointer;font-weight:600;font-size:19px}
+.buyer .cols p{margin-top:14px;color:var(--muted)}
