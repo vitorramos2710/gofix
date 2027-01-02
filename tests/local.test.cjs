@@ -2,7 +2,7 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const read = f => fs.readFileSync(f,'utf8')
-const cities=['garden-grove','long-beach','hawthorne','westminster','huntington-beach','irvine']
+const cities=['garden-grove','long-beach','hawthorne','westminster','huntington-beach','irvine','san-fernando-valley']
 test('City pages have distinct search copy, relevant SMS, and a matching booking city',()=>{
  const titles=new Set(),descriptions=new Set()
  for (const slug of cities) {
