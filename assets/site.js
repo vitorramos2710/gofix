@@ -206,6 +206,20 @@ if (pointed) { $$('.warn').forEach(w => { w.open = w === pointed }); pointed.scr
 $$('.warn summary').forEach(s => s.addEventListener('click', () => { const w = s.parentNode; if (!w.open) track('warning_select', { warning: w.dataset.name }) }))
 
 /* ---------- quote form ---------- */
+const buyer = $('#buyerForm')
+if (buyer) {
+  buyer.addEventListener('submit', e => {
+    e.preventDefault()
+    const [vehicle, city, time] = Array.from(buyer.querySelectorAll('input'), el => el.value.trim())
+    const href = smsHref(['Hi GoFix, can you confirm the total and availability for a pre-purchase battery check?',
+      'Vehicle: ' + vehicle, 'Meeting city or ZIP: ' + city, time && 'Preferred time: ' + time].filter(Boolean).join('\n'))
+    track('message_click', { placement: 'buyer_form' })
+    convert('message_click')
+    if (!TEST_MODE) location.href = href
+  })
+  buyer.hidden = false
+  $('#buyerFallback').hidden = true
+}
 const form = $('#leadForm')
 if (form) {
   const year = $('#fYear'), city = $('#fCity'), model = $('#model'), tray = k => $('#tray' + k)
@@ -507,6 +521,6 @@ if (bar) {
     en.forEach(e => seen.set(e.target, e.isIntersecting))
     bar.classList.toggle('show', scrollY > 200 && ![...seen.values()].some(Boolean))
   })
-  $$('.hero .ctas, #leadForm, .close .ctas').forEach(el => ob.observe(el))
+  $$('.hero .ctas, #buyerForm, #leadForm, .close .ctas').forEach(el => ob.observe(el))
 }
 })()
