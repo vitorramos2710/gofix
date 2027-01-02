@@ -22,9 +22,9 @@ test('City pages have distinct search copy, relevant SMS, and a matching booking
  }
  assert.equal(titles.size,cities.length);assert.equal(descriptions.size,cities.length)
 })
-test('Twelve case studies offer SMS and matching city links where available',()=>{
+test('Fifteen case studies offer SMS and matching city links where available',()=>{
  const cases=fs.readdirSync('jobs').filter(f=>f.endsWith('.html')&&f!=='index.html')
- assert.equal(cases.length,12)
+ assert.equal(cases.length,15)
  for(const f of cases){
   const html=read('jobs/'+f)
   assert.ok(html.includes('data-place="job_local"'))
