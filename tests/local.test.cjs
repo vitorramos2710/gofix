@@ -2,7 +2,7 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const read = f => fs.readFileSync(f,'utf8')
-const cities=['garden-grove','long-beach','hawthorne','westminster','huntington-beach']
+const cities=['garden-grove','long-beach','hawthorne','westminster','huntington-beach','irvine']
 test('City pages have distinct search copy, relevant SMS, and a matching booking city',()=>{
  const titles=new Set(),descriptions=new Set()
  for (const slug of cities) {
@@ -20,7 +20,7 @@ test('City pages have distinct search copy, relevant SMS, and a matching booking
   for(const q of graph.find(x=>x['@type']==='FAQPage').mainEntity) assert.ok(html.includes('<summary>'+q.name+'</summary><p>'+q.acceptedAnswer.text+'</p>'))
   assert.ok(html.includes('class="localRates"') && html.includes('data-place="other_year"'))
  }
- assert.equal(titles.size,5);assert.equal(descriptions.size,5)
+ assert.equal(titles.size,cities.length);assert.equal(descriptions.size,cities.length)
 })
 test('Twelve case studies offer SMS and matching city links where available',()=>{
  const cases=fs.readdirSync('jobs').filter(f=>f.endsWith('.html')&&f!=='index.html')
