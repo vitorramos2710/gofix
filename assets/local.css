@@ -24,6 +24,12 @@
 .localRoute p{line-height:1.65;text-wrap:pretty}
 .localRoute .link,.localText.link{margin-right:20px;text-underline-offset:4px}
 .localText.link{display:flex;width:fit-content}
+.costTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.costTable th,.costTable td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline;line-height:1.4}
+.costTable thead th{font-size:14px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);padding-top:0}
+.costTable tbody th,.costTable td:nth-child(2){font-weight:600;white-space:nowrap}
+.costTable td:last-child{padding-right:0;font-size:16px}
+.costTable a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
 @media(max-width:600px){
  .localHero .heroShot img{aspect-ratio:1.18}
  .localHero .heroShot figcaption{padding:52px 16px 8px;font-size:15px}
