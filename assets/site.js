@@ -112,6 +112,32 @@ const safeDecode = s => { try { return decodeURIComponent(s) } catch (_) { retur
 const smsHref = body => 'sms:+16574782947?&body=' + encodeURIComponent(body.includes('Ref: ') ? body : body + '\nRef: ' + quoteRef)
 $$('a[href^="sms:"]').forEach(a => { a.href = smsHref(safeDecode(a.getAttribute('href').split('body=')[1] || 'Hi GoFix!')) })
 
+// A price lookup drafts a text. Only the link click counts as contact intent.
+const quoteYear = $('#quoteYear')
+if (quoteYear) {
+  const picker = quoteYear.closest('.yearPicker')
+  const link = $('a[data-place="year_price"]', picker)
+  const initial = link.href
+  function showYear() {
+    const year = quoteYear.value
+    const rows = $$('.costTable tbody tr')
+    const selected = rows.find(row => {
+      const years = $('th', row).textContent.split('–').map(Number)
+      return +year >= years[0] && +year <= years[years.length - 1]
+    })
+    rows.forEach(row => row.classList.toggle('isPicked', row === selected))
+    $('[role=status]', picker).textContent = selected
+      ? year + ' Prius · ' + $('td', selected).textContent + ' installed · 1-year warranty' : ''
+    link.href = selected ? smsHref('Hi GoFix! Can you check availability for a ' + year + ' Prius battery replacement?\nCity or ZIP: ') : initial
+  }
+  quoteYear.addEventListener('change', () => {
+    showYear()
+    if (quoteYear.value) track('prius_year_lookup')
+  })
+  showYear()
+  picker.hidden = false
+}
+
 document.addEventListener('click', e => {
   const a = e.target.closest('a')
   if (!a) return
